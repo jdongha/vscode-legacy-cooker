@@ -1,0 +1,75 @@
+/**
+ * 타입 생성 로직 테스트 (TypeScript 모듈 직접 테스트)
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+// TypeScript 파일 직접 로드 (ts-node 사용)
+const tsNode = require('ts-node');
+const register = tsNode.register({
+  project: path.join(__dirname, 'tsconfig.json'),
+  transpileOnly: true,
+});
+
+// 모듈 import
+const { parseXML } = require('./src/xmlParser');
+const { generateModule, generateIndexFile } = require('./src/typeGenerator');
+
+// Sample XML 파일 읽기
+const samplePath = path.join(__dirname, 'sample/PRD_SupAsAddrChg_P.xml');
+const xmlContent = fs.readFileSync(samplePath, 'utf-8');
+
+console.log('🧪 타입 생성 로직 테스트 시작\n');
+console.log('📂 Sample XML: PRD_SupAsAddrChg_P.xml\n');
+
+try {
+  // 1. XML 파싱
+  console.log('1️⃣ XML 파싱 시작...');
+  const parsed = parseXML(xmlContent);
+  console.log(`   ✅ Window ID: ${parsed.windowId}`);
+  console.log(`   ✅ 파싱된 Dataset 개수: ${parsed.datasets.length}\n`);
+
+  parsed.datasets.slice(0, 3).forEach((ds, idx) => {
+    console.log(`   📋 Dataset ${idx + 1}: ${ds.id}`);
+    console.log(`      - 타입: ${ds.type}`);
+    console.log(`      - 컬럼 개수: ${ds.columns.length}`);
+    console.log(`      - 컬럼명: ${ds.columns.map((c) => c.id).slice(0, 5).join(', ')}...`);
+  });
+  if (parsed.datasets.length > 3) {
+    console.log(`   ... 외 ${parsed.datasets.length - 3}개 Dataset\n`);
+  }
+
+  // 2. 타입 생성
+  console.log('2️⃣ TypeScript 타입 생성...');
+  const module = generateModule([parsed], 'PRD_SupAsAddrChg_P');
+  console.log(`   ✅ 생성된 파일명: ${module.filename}`);
+  console.log(`   ✅ 생성된 인터페이스 개수: ${module.types.length}\n`);
+
+  module.types.forEach((type, idx) => {
+    console.log(`   🏗️  인터페이스 ${idx + 1}: ${type.name}`);
+    console.log(`      Dataset ID: ${type.datasetId}`);
+  });
+
+  // 3. 생성된 코드 미리보기
+  console.log('\n3️⃣ 생성된 TypeScript 코드 미리보기:');
+  console.log('━'.repeat(70));
+  const preview = module.content.split('\n').slice(0, 40).join('\n');
+  console.log(preview);
+  console.log('...(이하 생략)');
+  console.log('━'.repeat(70));
+
+  // 4. 인덱스 파일 생성 확인
+  console.log('\n4️⃣ 인덱스 파일 생성:');
+  const indexContent = generateIndexFile([module]);
+  console.log('━'.repeat(70));
+  console.log(indexContent);
+  console.log('━'.repeat(70));
+
+  console.log('\n✅ 테스트 완료! 모든 기능이 정상 작동합니다.\n');
+} catch (error) {
+  console.error('\n❌ 오류 발생:');
+  console.error(error.message);
+  console.error(error.stack);
+  process.exit(1);
+}

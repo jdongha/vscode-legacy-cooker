@@ -1,0 +1,726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window>
+	<Form Height="395" Id="PRD_SupAsAddrChg_P" Left="8" OnKeyDown="PRD_SupAsAddrChg_P_OnKeyDown" OnLoadCompleted="PRD_SupAsAddrChg_P_OnLoadCompleted" OnUnloadCompleted="PRD_SupAsAddrChg_P_OnUnloadCompleted" PidAttrib="7" scroll="false" Title="협력사AS주소변경" ToolTipFont="Default,0" Top="8" Ver="1.0" Width="1180" WorkArea="true">
+		<Datasets>
+			<Dataset DataSetType="Dataset" Id="ds_SupAsAddrList" OnColumnChanged="ds_SupAsAddrList_OnColumnChanged" UseClientLayout="1">
+				<Contents>
+					<colinfo id="chk" size="256" summ="default" type="STRING"/>
+					<colinfo id="modPsblYn" size="1" summ="default" type="STRING"/>
+					<colinfo id="asCentNm" size="100" summ="default" type="STRING"/>
+					<colinfo id="baseAddr" size="500" summ="default" type="STRING"/>
+					<colinfo id="dtlAddr" size="500" summ="default" type="STRING"/>
+					<colinfo id="zipcd" size="6" summ="default" type="STRING"/>
+					<colinfo id="asignrId" size="50" summ="default" type="STRING"/>
+					<colinfo id="asignrNm" size="50" summ="default" type="STRING"/>
+					<colinfo id="dutyNm" size="50" summ="default" type="STRING"/>
+					<colinfo id="celphnNo" size="20" summ="default" type="STRING"/>
+					<colinfo id="telno" size="20" summ="default" type="STRING"/>
+					<colinfo id="extnsTelno" size="20" summ="default" type="STRING"/>
+					<colinfo id="faxNo" size="20" summ="default" type="STRING"/>
+					<colinfo id="intrntMailAddr" size="500" summ="default" type="STRING"/>
+					<colinfo id="asDpoAccntNo" size="20" summ="default" type="STRING"/>
+					<colinfo id="noteCntnt" size="4000" summ="default" type="STRING"/>
+					<colinfo id="modDt" size="8" summ="default" type="STRING"/>
+					<colinfo id="modrId" size="10" summ="default" type="STRING"/>
+					<colinfo id="modrNm" size="50" summ="default" type="STRING"/>
+					<colinfo id="supAddrId" size="15" summ="default" type="STRING"/>
+					<colinfo id="supAddrCd" size="4" summ="default" type="STRING"/>
+					<colinfo id="cntcTypCd" size="4" summ="default" type="STRING"/>
+					<colinfo id="deptNm" size="50" summ="default" type="STRING"/>
+					<colinfo id="supCd" size="22" summ="default" type="DECIMAL"/>
+					<colinfo id="edtYn" size="0" summ="default" type="STRING"/>
+					<colinfo id="asCentYn" size="1" summ="default" type="STRING"/>
+					<colinfo id="asCentUseCnt" size="22" summ="default" type="DECIMAL"/>
+					<colinfo id="asCentTelno" size="20" summ="default" type="STRING"/>
+					<colinfo id="roadNmAddrUseYn" size="256" summ="default" type="STRING"/>
+					<colinfo id="roadNmBaseAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="roadNmDtlAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="useBaseAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="useDtlAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="chgBaseAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="chgDtlAddr" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_SupDtlInfo">
+				<Contents>
+					<colinfo id="supCd" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_ZipcdCdList_P" UseClientLayout="1">
+				<Contents>
+					<colinfo id="zipcd" size="256" summ="default" type="STRING"/>
+					<colinfo id="whlAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="baseAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="dtlAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="ebmyndnNm" size="256" summ="default" type="STRING"/>
+					<colinfo id="regonTelno" size="256" summ="default" type="STRING"/>
+					<colinfo id="regonNm" size="256" summ="default" type="STRING"/>
+					<colinfo id="dlvImpsblYn" size="256" summ="default" type="STRING"/>
+					<colinfo id="thedayDlvPsblYn" size="256" summ="default" type="STRING"/>
+					<colinfo id="roadNmAddrUseYn" size="256" summ="default" type="STRING"/>
+					<colinfo id="roadNmBaseAddr" size="256" summ="default" type="STRING"/>
+					<colinfo id="roadNmDtlAddr" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_ZipcdCdQryCond_P" UseClientLayout="1">
+				<Contents>
+					<colinfo id="ebmyndnNm" size="256" summ="default" type="STRING"/>
+					<colinfo id="zipcd" size="256" summ="default" type="STRING"/>
+					<record>
+						<ebmyndnNm>100</ebmyndnNm>
+						<zipcd></zipcd>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_UseYn">
+				<Contents>
+					<colinfo id="cmmCd" size="256" summ="default" type="STRING"/>
+					<colinfo id="cdVal" size="256" summ="default" type="STRING"/>
+					<record>
+						<cdVal>예</cdVal>
+						<cmmCd>Y</cmmCd>
+					</record>
+					<record>
+						<cdVal>아니오</cdVal>
+						<cmmCd>N</cmmCd>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_SupAsAddrListBak" OnColumnChanged="ds_SupAsAddrList_OnColumnChanged" UseClientLayout="1">
+				<Contents>
+					<colinfo id="chk" size="256" summ="default" type="STRING"/>
+					<colinfo id="modPsblYn" size="1" summ="default" type="STRING"/>
+					<colinfo id="asCentNm" size="100" summ="default" type="STRING"/>
+					<colinfo id="baseAddr" size="500" summ="default" type="STRING"/>
+					<colinfo id="dtlAddr" size="500" summ="default" type="STRING"/>
+					<colinfo id="zipcd" size="6" summ="default" type="STRING"/>
+					<colinfo id="asignrId" size="50" summ="default" type="STRING"/>
+					<colinfo id="asignrNm" size="50" summ="default" type="STRING"/>
+					<colinfo id="dutyNm" size="50" summ="default" type="STRING"/>
+					<colinfo id="celphnNo" size="20" summ="default" type="STRING"/>
+					<colinfo id="telno" size="20" summ="default" type="STRING"/>
+					<colinfo id="extnsTelno" size="20" summ="default" type="STRING"/>
+					<colinfo id="faxNo" size="20" summ="default" type="STRING"/>
+					<colinfo id="intrntMailAddr" size="500" summ="default" type="STRING"/>
+					<colinfo id="asDpoAccntNo" size="20" summ="default" type="STRING"/>
+					<colinfo id="noteCntnt" size="4000" summ="default" type="STRING"/>
+					<colinfo id="modDt" size="8" summ="default" type="STRING"/>
+					<colinfo id="modrId" size="10" summ="default" type="STRING"/>
+					<colinfo id="modrNm" size="50" summ="default" type="STRING"/>
+					<colinfo id="supAddrId" size="15" summ="default" type="STRING"/>
+					<colinfo id="supAddrCd" size="4" summ="default" type="STRING"/>
+					<colinfo id="cntcTypCd" size="4" summ="default" type="STRING"/>
+					<colinfo id="deptNm" size="50" summ="default" type="STRING"/>
+					<colinfo id="supCd" size="22" summ="default" type="DECIMAL"/>
+					<colinfo id="edtYn" size="0" summ="default" type="STRING"/>
+					<colinfo id="asCentYn" size="1" summ="default" type="STRING"/>
+					<colinfo id="asCentUseCnt" size="22" summ="default" type="DECIMAL"/>
+					<colinfo id="asCentTelno" size="20" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+		</Datasets>
+		<Button Appearance="FLAT" ButtonStyle="TRUE" Cursor="HAND" Height="26" Id="btn_Cancel" ImageID="btn_popup1_t2" Left="1112" LeftMargin="12" OnClick="btn_Cancel_OnClick" Style="btn_popup1" TabOrder="11" Text="취소" Top="362" Width="54"></Button>
+		<Grid AutoEnter="TRUE" BindDataset="ds_SupAsAddrList" BkColor2="default" BkSelColor="user25" BoldHead="FALSE" Border="None" BorderColor="user3" Bottom="356" ColSizing="TRUE" Editable="TRUE" Enable="true" EndLineColor="default" Face3dColor="#f7f7f7" HeadBorder="None" HeadHeight="28" Height="268" Hilight3dColor="#f7f7f7" Id="grd_SupAsAddrList" InputPanel="FALSE" Left="16" LineColor="user11" LineType="OnlyHORZ" OnCellDBLClick="grd_SupAsAddrList_OnCellDblClick" OnCellPosChanged="grd_SupAsAddrList_OnCellPosChanged" OnEnterDown="grd_SupAsAddrList_OnEnterDown" OnExpandEdit="grd_SupAsAddrList_OnExpandEdit" OnHeadClick="grd_SupAsAddrList_OnHeadClick" OnMouseOver="grd_SupAsAddrList_OnMouseOver" Right="1166" RowHeight="28" ScrollCell="true" SelColor="user1" ShadowColor="user6" Style="text1" TabOrder="2" TabStop="true" Top="88" UseDBuff="true" UsePopupMenu="true" UseSelColor="true" Visible="true" VLineColor="default" WheelScrollRow="1" Width="1150">
+			<contents>
+				<format id="Default">
+					<columns>
+						<col width="34"/>
+						<col width="55"/>
+						<col width="70"/>
+						<col width="84"/>
+						<col width="94"/>
+						<col width="115"/>
+						<col width="130"/>
+						<col width="60"/>
+						<col width="200"/>
+						<col width="200"/>
+						<col width="101"/>
+						<col width="113"/>
+						<col width="100"/>
+						<col width="65"/>
+						<col width="65"/>
+						<col width="65"/>
+						<col width="65"/>
+						<col width="149"/>
+					</columns>
+					<head>
+						<cell bkimagealign="stretch" bkimageid="bg_grid_t1" col="0" color="user0" display="text" font="돋움,9" text="선택"/>
+						<cell bkimagealign="stretch" bkimageid="bg_grid_t1" col="1" color="user0" display="text" font="돋움,9" text="수정가능"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="2" color="user0" display="text" font="돋움,9" text="사용횟수▽"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="3" color="user0" display="text" font="돋움,9" text="AS센터여부▽"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="4" color="user0" display="text" font="돋움,9" text="AS센터명"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="5" color="user0" display="text" font="돋움,9" text="AS센터전화번호"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="6" color="user0" display="text" font="돋움,9" text="비고내용"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="7" color="user0" display="text" font="돋움,9" text="우편번호"/>
+						<cell bkimagealign="stretch" bkimageid="bg_grid_t1" col="8" display="text" text="주소"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="9" color="user0" display="text" font="돋움,9" text="&#32;나머지주소&#32;"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="10" color="user0" display="text" font="돋움,9" text="담당자명"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="11" color="user0" display="text" font="돋움,9" text="전화번호"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="12" color="user0" display="text" font="돋움,9" text="휴대폰번호"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="13" color="user0" display="text" font="돋움,9" text="내선번호"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="14" color="user0" display="text" font="돋움,9" text="직책"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="15" color="user0" display="text" font="돋움,9" text="&#32;직무&#32;"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="16" color="user0" display="text" font="돋움,9" text="FAX번호"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="17" color="user0" display="text" font="돋움,9" text="담당자이메일"/>
+					</head>
+					<body>
+						<cell celltype="body" col="0" colid="chk" color="user0" display="checkbox" edit="checkbox" font="돋움,9"/>
+						<cell align="center" bkimageid="expr:decode(modPsblYn,&apos;1&apos;,&apos;img_check&apos;,&apos;&apos;)" celltype="body" col="1" colid="modPsblYn" color="user0" display="image" expr="decode(modPsblYn,&apos;1&apos;,&apos;V&apos;,&apos;&apos;)" font="돋움,9"/>
+						<cell align="center" col="2" colid="aSCentUseCnt" color="user0" display="number" font="돋움,9"/>
+						<cell align="center" col="3" colid="asCentYn" color="user0" combocol="cmmCd" combodataset="ds_UseYn" combotext="cdVal" display="combo" edit="expr:decode(edtYn,&apos;1&apos;,&apos;combo&apos;,&apos;none&apos;)" font="돋움,9"/>
+						<cell align="left" col="4" colid="asCentNm" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;normal&apos;,&apos;none&apos;)" font="돋움,9"/>
+						<cell align="center" col="5" colid="asCentTelno" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;numchar&apos;,&apos;none&apos;)" font="돋움,9" Mask="expr:gfn_GetMaskPhoneNoGrid(asCentTelno)"/>
+						<cell align="left" col="6" colid="noteCntnt" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;normal&apos;,&apos;none&apos;)" font="돋움,9"/>
+						<cell align="center" col="7" colid="zipCd" color="user0" display="text" expandsize="24" font="돋움,9"/>
+						<cell align="left" col="8" colid="useBaseAddr" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;normal&apos;,&apos;none&apos;)" expandimage="btn_grid_search1" expandshow="expr:decode(edtYn,&apos;1&apos;,&apos;true&apos;,&apos;false&apos;)" expandsize="22" font="돋움,9"/>
+						<cell align="left" col="9" colid="useDtlAddr" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;normal&apos;,&apos;none&apos;)" font="돋움,9"/>
+						<cell align="center" col="10" colid="asignrNm" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;normal&apos;,&apos;none&apos;)" font="돋움,9"/>
+						<cell align="center" col="11" colid="telno" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;numchar&apos;,&apos;none&apos;)" font="돋움,9" limit="11" Mask="expr:gfn_GetMaskPhoneNoGrid(telno)"/>
+						<cell align="center" col="12" colid="celphnNo" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;number&apos;,&apos;none&apos;)" font="돋움,9" limit="11" Mask="expr:gfn_GetMaskPhoneNoGrid(celphnNo)"/>
+						<cell align="center" col="13" colid="extnsTelno" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;number&apos;,&apos;none&apos;)" font="돋움,9" limit="11"/>
+						<cell align="center" col="14" colid="dutyNm" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;normal&apos;,&apos;none&apos;)" font="돋움,9"/>
+						<cell align="center" col="15" colid="deptNm" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;normal&apos;,&apos;none&apos;)" font="돋움,9" limit="11"/>
+						<cell align="center" col="16" colid="faxNo" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;numchar&apos;,&apos;none&apos;)" font="돋움,9" limit="11" Mask="expr:gfn_GetMaskPhoneNoGrid(faxNo)"/>
+						<cell align="center" col="17" colid="intrntMailAddr" color="user0" display="text" edit="expr:decode(edtYn,&apos;1&apos;,&apos;normal&apos;,&apos;none&apos;)" font="돋움,9"/>
+					</body>
+				</format>
+			</contents>
+		</Grid>
+		<Button Appearance="FLAT" ButtonStyle="TRUE" Cursor="HAND" Height="26" Id="btn_Sel" ImageID="btn_popup2_t2" Left="1112" LeftMargin="12" OnClick="btn_Sel_OnClick" Style="btn_popup2" TabOrder="10" Text="선택" Top="362" Width="54"></Button>
+		<Button Appearance="FLAT" ButtonStyle="TRUE" Cursor="HAND" Height="26" Id="btn_Save" ImageID="btn_popup2_t2" Left="1056" LeftMargin="12" OnClick="btn_Save_OnClick" Style="btn_popup2" TabOrder="7" Text="저장" Top="362" Width="54"></Button>
+		<Image FillType="STRETCH" Height="42" Id="Image1" ImageID="bg_pop_t_c" TabOrder="8" Width="1180"></Image>
+		<Button ButtonStyle="TRUE" Cursor="HAND" Height="16" Id="btn_Close" ImageID="btn_pop_close" Left="1132" LeftMargin="20" OnClick="btn_Close_OnClick" TabOrder="12" Top="13" Width="37"></Button>
+		<Static Color="white" Font="돋움,14,Bold" Height="37" Id="st_title" Left="8" TabOrder="10" Text="협력사AS주소변경" Top="3" VAlign="Middle" Width="322"></Static>
+		<Edit AutoSelect="TRUE" Border="None" CheckLength="Byte" Color="user1" DisableBKColor="white" DisableColor="user1" Enable="FALSE" Font="돋움,14,Bold" Height="18" Id="st_listTitle" ImeMode="none" Left="34" MaxLength="60" Readonly="TRUE" TabOrder="14" Text="협력사AS주소변경" Top="55" Width="200"></Edit>
+		<Image Height="12" Id="img_ScrenList" ImageID="bu_subTitle1" Left="22" TabOrder="16" Top="58" Width="6"></Image>
+		<Button Appearance="FLAT" ButtonStyle="TRUE" Cursor="HAND" Height="22" Id="btn_Append" ImageID="btn_new1" Left="1067" LeftMargin="14" OnClick="btn_Append_OnClick" Style="btn_general" TabOrder="9" Text="신규" Top="61" TopMargin="1" Width="48"></Button>
+		<Button Appearance="FLAT" ButtonStyle="TRUE" Cursor="HAND" Height="22" Id="btn_Modify" ImageID="btn_modify2" Left="1120" LeftMargin="14" OnClick="btn_Modify_OnClick" Style="btn_general" TabOrder="10" Text="수정" Top="61" TopMargin="1" Width="48"></Button>
+		<Button Appearance="FLAT" ButtonStyle="TRUE" Cursor="HAND" Height="22" Id="btn_delete" ImageID="btn_general_t3" Left="1120" OnClick="btn_delete_OnClick" Style="btn_general" TabOrder="12" Text="삭제" Top="61" TopMargin="1" Width="53"></Button>
+	</Form>
+	<Script><![CDATA[#include "js::common.js"
+#include "js::common_cst.js"
+
+var v_SupCd; // 부모화면에서 넘겨줄 협력사코드
+var oldNum = ""; // 이전번호 임시저장
+var oldMail = ""; // 이전 메일주소 저장
+var selectRow = -1;
+var newCel = 0;
+
+function PRD_SupAsAddrChg_P_OnLoadCompleted(obj) {
+	gfn_Load(obj);
+	fn_Init();
+}
+
+function fn_Init() {
+	//fn_InitAllDataSet(); 			// 데이터셋초기화 (다음장에 설명)
+	fn_InitComboBoxForCommonCode(); 	// 콤보박스 셋팅    (다음장에 설명)
+
+	// 화면 오픈(초기화) 하자마자 셋팅 되어야 하는 부분을 아래에 추가하면 된다.
+	//gfn_Enable(btn_Save); 			// 버튼이나 입력항목  비활성과
+	//div_CmmCdQryCond.ed_CmmGrpCd.SetFocus(); 	// 화면오픈(초기화)시 포커스 이동
+	
+	gfn_Disable(btn_Sel);
+	gfn_Disable(btn_Save);
+	btn_Save.Visible = false; // 저장버튼 안보이게
+	
+	// 부모창으로부터 고객번호 가져옴
+	//v_SupCd = '1009332';
+
+	if(!gfn_IsNull(v_SupCd)) {
+		ds_SupDtlInfo.ClearData();
+		ds_SupDtlInfo.AppendRow();
+		ds_SupDtlInfo.SetColumn(0, "supCd", v_SupCd);
+		
+		fn_getSupAsAddrList();
+	}
+}
+
+// 공통코드 조회
+function fn_InitComboBoxForCommonCode() {
+	//	콤보박스의 innerDataset 인 ds_screnGbnCd에 CMM011 공통코드목록을 셋팅한다.
+	//gfn_AddCmmCdInfo("ds_GendrCd", "CST003");				//	성별
+	//gfn_AddCmmCdInfo("ds_WeddYnCd", "CST004");				//	결혼여부
+	
+	//gfn_CallCmmCdSetter(); 		// gfn_AddCmmCdInfo 후 반드시 gfn_CallCmmCdSetter 호출
+	
+	// gfn_CallCmmCdSetter 이후에 작업 내용
+	//ds_PrgStCd.InsertRow(0);
+	//ds_PrgStCd.SetColumn(0,"cmmCd","");
+	//ds_PrgStCd.SetColumn(0,"cdVal","전체");
+
+}
+
+function fn_InitAllDataSet() {
+	//공통코드관리 조회조건 DataSet
+	ds_CmmCdMngSrchCond.ClearData();
+	ds_CmmCdMngSrchCond.AddRow();
+
+	//공통그룹코드목록 DataSet
+	ds_CmmGrpCdList.ClearData();
+
+	//공통코드목록 DataSet
+	ds_CmmCdList.ClearData();
+}
+
+function fn_getSupAsAddrList() {
+	var srvId		= "supAsAddrChgPopup/getSupAsAddrList";
+	var url			= "supAsAddrChgPopup/getSupAsAddrList.gs";
+	var inDsList	= "inGetSupAsAddrList=ds_SupDtlInfo";
+	var outDsList	= "ds_SupAsAddrList=outGetSupAsAddrList";
+	var CallBackFunc= "fn_Callback";
+	var version	= "10";
+
+ 	gfn_CallService(srvId,url,inDsList,outDsList,CallBackFunc,version);
+}
+
+// 주소찾기 버튼 클릭
+function grd_SupAsAddrList_OnExpandEdit(obj,nRow,nCell,strVal,nPivotIndex) {
+	fn_zipSearch(nRow);
+}
+
+// 주소 넣은후 엔터키
+function grd_SupAsAddrList_OnEnterDown(obj,nRow,nCell,strVal,nPivotIndex) {
+	if(nCell == 8) {
+		fn_zipSearch(nRow);
+	}
+}
+
+function fn_zipSearch(nRow) {
+	ds_ZipcdCdQryCond_P.ClearData();
+	ds_ZipcdCdQryCond_P.AddRow();
+
+	//ds_ZipcdCdQryCond_P.SetColumn(0, "ebmyndnNm", ds_SupAsAddrList.GetColumn(nRow, "baseAddr"));
+	ds_ZipcdCdQryCond_P.SetColumn(0, "ebmyndnNm", ds_SupAsAddrList.GetColumn(nRow, "useBaseAddr")); //신주소고정현 20131220
+
+	ds_ZipcdCdList_P.ClearData();
+
+	gfn_Dialog("cmm::CMM_ZipcdSrch_P.xml");
+	
+	if(ds_ZipcdCdList_P.rowcount > 0) {
+		ds_SupAsAddrList.SetColumn(nRow, "zipCd", ds_ZipcdCdList_P.GetColumn(0, "zipcd"));
+		ds_SupAsAddrList.SetColumn(nRow, "baseAddr", 
+		ds_ZipcdCdList_P.GetColumn(0, "baseAddr")+ds_ZipcdCdList_P.GetColumn(0, "dtlAddr"));
+		
+		//신주소고정현 20131212 도로명주소여부 
+		ds_SupAsAddrList.SetColumn(nRow,"roadNmAddrUseYn",ds_ZipcdCdList_p.GetColumn(0,"roadNmAddrUseYn"));			  //도로명주소 사용여부
+		ds_SupAsAddrList.SetColumn(nRow,"roadNmBaseAddr", ds_ZipcdCdList_p.GetColumn(0,"baseAddr") + " " +	  //도로명주소
+														ds_ZipcdCdList_p.GetColumn(0,"dtlAddr"));		
+		ds_SupAsAddrList.SetColumn(nRow,"useBaseAddr", ds_ZipcdCdList_p.GetColumn(0,"baseAddr") + " " +
+												ds_ZipcdCdList_p.GetColumn(0,"dtlAddr"));				// 그리드표시주소																	
+																
+	}
+}
+
+function btn_Close_OnClick(obj) {
+	close();
+}
+
+// 신규버튼
+function btn_Append_OnClick(obj) {
+	if(newCel != 0) {
+		var Msg = ["신규 주소"];
+		gfn_MsgAlert("CMM066", Msg);
+		return;
+	}
+	if(selectRow != -1) {
+		if(!gfn_MsgConfirm("CMM075")) {
+			return;
+		}
+	}
+	newCel = 1;
+	ds_SupAsAddrList.SetColumn(selectRow, "edtYn", "0");
+	ds_SupAsAddrList.SetColumn(selectRow, "chk", "0");
+	if(ds_SupAsAddrList.GetRowType(selectRow) != "insert") {			
+		ds_SupAsAddrListBak.CopyToRow(selectRow, ds_SupAsAddrList, selectRow);
+	}
+		
+	var nRow = ds_SupAsAddrList.InsertRow(0);
+	selectRow = nRow;
+	ds_SupAsAddrList.SetColumn(nRow, "supCd", v_SupCd);
+	ds_SupAsAddrList.SetColumn(nRow, "edtYn", "1");
+	ds_SupAsAddrList.SetColumn(nRow, "chk", "1");
+	ds_SupAsAddrList.SetColumn(nRow, "modPsblYn", "1");
+
+	//ds_SupAsAddrList.SetColumn(nRow,"baseAddr","예) 동,주소를 입력하세요");		//주소
+	//ds_SupAsAddrList.SetColumn(nRow,"dtlAddr","나머지 주소를 입력하세요");			//상세주소
+	
+	ds_SupAsAddrList.SetColumn(nRow,"useBaseAddr","예) 동,주소를 입력하세요");		//주소
+	ds_SupAsAddrList.SetColumn(nRow,"useDtlAddr","나머지 주소를 입력하세요");			//상세주소
+	
+	btn_Save.Visible = true;
+	gfn_Enable(btn_Save);
+	btn_sel.Visible = false;
+	
+	grd_SupAsAddrList.SetCellPos(3);
+	grd_SupAsAddrList.SetFocus();	
+}
+
+// 수정버튼
+function btn_Modify_OnClick(obj) {
+	var selRow = ds_SupAsAddrList.GetCurrow();
+	
+	if(ds_SupAsAddrList.GetColumn(selRow, "modPsblYn") == "0") {
+		var Msg = ["수정불가 항목 "];
+		gfn_MsgAlert("CMM092", Msg);
+		ds_SupAsAddrList.row = selectRow;
+		return;
+	}
+	
+	if(selectRow != selRow) {
+		if(selectRow != -1) {
+			if(!gfn_MsgConfirm("CMM075")) {
+				return;
+			}
+		}
+		
+		if(ds_SupAsAddrList.GetRowType(selectRow) == "insert") {
+			ds_SupAsAddrList.DeleteRow(selectRow);
+		}else {
+			ds_SupAsAddrListBak.CopyToRow(selectRow, ds_SupAsAddrList, selectRow);
+		}
+	}
+	selectRow = selRow;
+	
+	ds_SupAsAddrList.SetColumn(selRow, "edtYn", "1");
+	ds_SupAsAddrList.SetColumn(selRow, "chk", "1");
+	btn_Save.Visible = true;
+	btn_sel.Visible = false;
+}
+
+//주소삭제 버튼
+function btn_delete_OnClick(obj)
+{
+	var chkFlag = false;
+	var addrUseYn = "";
+	
+	for(var i = 0 ; i < ds_SupAsAddrList.GetRowCount() ; i++){
+		var chkValue = ds_SupAsAddrList.GetColumn(i,"chk");
+		
+		if(chkValue == "1"){
+			chkFlag = true;
+			v_row = i;
+		}		
+	}
+	
+	if(!chkFlag){
+		var arr = ["필드"];
+		gfn_MsgAlert("CMM007", arr );
+		return;
+	}
+		
+	if(gfn_MsgConfirm("CMM002"))
+	{
+	
+	
+		for(var i = 0 ; i < ds_SupAsAddrList.GetRowCount() ; i++){
+			var chkValue = ds_SupAsAddrList.GetColumn(i,"chk");
+			
+			if(chkValue == "1"){
+				chkFlag = true;
+				v_row = i;
+				ds_SupAsAddrList.DeleteRow(i);
+			}		
+		}
+		
+		var srvId	= "supAsAddrChgPopup/saveSupAsAddrListA"; 	// Service 식별자
+		var url		= "supAsAddrChgPopup/saveSupAsAddrListA.gs"; 	// 서버 URL
+		var inDsList	= "inSaveSupAsCntcList=ds_SupAsAddrList:u"; 	// IN Dataset
+		var outDsList	= "";				// OUT Dataset
+		var CallBackFunc= "fn_Callback";			// Callback Function(비동기식만)
+		var version	= "10";				// Service Version
+		var bSync	= false;				// 동기/비동기 (Default = false)
+		var bError	= true;				// 에러메시지 Alert 여부(Default = true)
+	
+		// 세션데이터가 필요한 경우에, gfn_CallServiceWithSessionInfo 호출
+		gfn_CallServiceWithSessionInfo(srvId,url,inDsList,outDsList,CallBackFunc,version,bSync,bError);
+	} else {
+		ds_SupAsAddrList.Reset();
+	}
+}
+
+
+function ds_SupAsAddrList_OnColumnChanged(obj,nRow,strColumnID,varOldValue,varNewValue,nPivotIndex) {
+	if(IndexOf("asCentTelno,telno,celphnNo,faxNo", strColumnID) > -1) { // 전화번호 입력시 체크
+		if(!gfn_IsNull(varNewValue) && varNewValue != oldNum) { //extnsTelnoNo
+			if(!gfn_CheckTelNo(varNewValue)) {
+				oldNum = varOldValue;
+				obj.SetColumn(nRow, strColumnID, oldNum);
+			}
+		}
+		
+	}else if(strColumnID == "asignrEmailAddr") { // 이메일 입력시 체크
+		if(!gfn_IsNull(varNewValue) && varNewValue != oldMail) {
+			if(!gfn_IsEmail(varNewValue)) {
+				oldMail = varOldValue;
+				obj.SetColumn(nRow, strColumnID, oldMail);
+			}
+		}
+		
+	}else if(strColumnID == "chk") { // 체크 선택시 다른체크 해제
+		if(varNewValue == "1") {
+			for(var i = 0; i < obj.GetRowCount(); i++) {
+				if(i != nRow) {
+					obj.setColumn(i, "chk", "0");
+				}
+			}
+		}	
+	}
+}
+
+// 콜백함수
+function fn_CallBack(srvId, ErrorCode, ErrorMsg) {
+	if (ErrorCode < 0) {	// 시스템 에러인 경우
+		
+	}else {
+		if(srvId == "supAsAddrChgPopup/getSupAsAddrList") {	//	목록 조회후
+			if(ds_SupAsAddrList.GetRowCount() > 0) {
+				
+				//SR02131127020 AS송장 발행시 상품을 보낼 협력사 주소를 신규 입력시 오류 개선 2014-03-24 이명기K
+				//신규버튼 클릭후 저장버튼 클릭 시 SUP_ADDR_ID값을 가져오기 위해 조회후 화면을 닫는다.
+				if(newCel == "1") {							
+					
+					parent.ds_SupAsAddrList_P.ClearData();
+					parent.ds_SupAsAddrList_P.AddRow();
+					parent.ds_SupAsAddrList_P.CopyRow(0, ds_SupAsAddrList, 0);
+					
+					close();
+				}
+				
+				gfn_Enable(btn_Sel);
+				gfn_Enable(btn_Save);
+			}
+			ds_SupAsAddrListBak.Copy(ds_SupAsAddrList);
+			newCel = 0;
+			
+			
+			gfn_InitGridSortMark(grd_SupAsAddrList);
+			ds_SupAsAddrList.Sort("asCentYn", False);				
+			
+		}else if(srvId == "supAsAddrChgPopup/saveSupAsAddrListA") {
+		
+			if(ds_SupAsAddrList.GetColumn(0, "retCd") == "E") {
+				gfn_Alert(ds_SupAsAddrList.GetColumn(0, "retMsg"));
+				fn_getSupAsAddrList();
+			}else {
+				var arr = ["등록 및 삭제"]; 
+				gfn_MsgAlert("CMM086",arr );
+	
+				fn_getSupAsAddrList();
+			}
+		}
+	}
+}
+
+function btn_Sel_OnClick(obj) {
+	var selRow = ds_SupAsAddrList.FindRow("chk", "1");
+	if(selRow < 0) {
+		var arr = ["데이터"];
+		gfn_MsgAlert("CMM007", arr);
+		return;
+	}
+	
+	if(ds_SupAsAddrList.GetRowType(selRow) == "insert") {
+		var arr = ["신규주소", "저장후에"];
+		gfn_MsgAlert("CMM033", arr);
+		return;
+	}
+	
+	parent.ds_SupAsAddrList_P.ClearData();
+	parent.ds_SupAsAddrList_P.AddRow();
+	parent.ds_SupAsAddrList_P.CopyRow(0, ds_SupAsAddrList, selRow);
+	
+	close();
+}
+
+function btn_Save_OnClick(obj) {
+	var dsArray = [ds_SupAsAddrList];
+	if(!gfn_IsUpdatedDataset(dsArray)) {
+		gfn_MsgAlert("CMM004");
+		return;
+	}
+
+	if(!fn_SaveChk()) return;
+	
+	if(!gfn_MsgConfirm("CMM001")) {
+		return;
+	}
+				
+	fn_saveDlvcAccntList();
+}
+
+function fn_SaveChk() {
+	//if(!fn_GrValidCheck2("grd_SupAsAddrList", "3^7^9^10^11")) return false;
+	//신주소고정현 20140102 도로명주소는 나머지주소가 필수가 아니라서 별도로 체크함
+	if(!fn_GrValidCheck2("grd_SupAsAddrList", "3^7^10^11")) return false;
+	
+	for(var i = 0; i < ds_SupAsAddrList.GetRowCount(); i++) {
+		var chk = ds_SupAsAddrList.GetColumn(i, "chk");
+		if(chk == "1") {
+			var telno = ds_SupAsAddrList.GetColumn(i, "telno");
+			var faxNo = ds_SupAsAddrList.GetColumn(i, "faxNo");
+			var celphnNo = ds_SupAsAddrList.GetColumn(i, "celphnNo");
+			var zipcd = ds_SupAsAddrList.GetColumn(i, "zipcd");
+			
+			if(gfn_IsNull(zipcd)) {
+				gfn_MsgAlert("PRD061");
+				return false;
+			}
+			
+			if(!gfn_IsNull(telno) && !gfn_CheckTelNo(telno)) return false;
+			if(!gfn_IsNull(faxNo) && !gfn_CheckTelNo(faxNo)) return false;
+			if(!gfn_IsNull(celphnNo) && !gfn_CheckTelNo(celphnNo)) return false;
+			
+			//신주소고정현 20131220  그리드 출력되는 컬럼과 저장되는 컬럼이 다름
+			var dtlAddr = ds_SupAsAddrList.GetColumn(i, 'useDtlAddr'); 
+			if( ds_SupAsAddrList.GetColumn(i, 'roadNmAddrUseYn') == 'Y' ){ 
+				if( dtlAddr == "나머지 주소를 입력하세요" ) dtlAddr = ''; 
+				ds_SupAsAddrList.SetColumn(i, 'roadNmDtlAddr', dtlAddr);  // 도로명
+			}else{
+				//지번주소일때는 나머지주소 필수 
+				if( dtlAddr == "나머지 주소를 입력하세요" || gfn_IsNull(dtlAddr) ){
+					var arr = ["나머지주소"];
+					gfn_MsgAlert("CMM005", arr );
+					return;
+				}
+			
+				ds_SupAsAddrList.SetColumn(i, 'dtlAddr', dtlAddr);  // 지번
+			}
+				
+		}
+	}
+	return true;
+}
+
+function fn_saveDlvcAccntList() {
+	var srvId	= "supAsAddrChgPopup/saveSupAsAddrListA"; 	// Service 식별자
+	var url		= "supAsAddrChgPopup/saveSupAsAddrListA.gs"; 	// 서버 URL
+	var inDsList	= "inSaveSupAsCntcList=ds_SupAsAddrList:u"; 	// IN Dataset
+	var outDsList	= "";				// OUT Dataset
+	var CallBackFunc= "fn_Callback";			// Callback Function(비동기식만)
+	var version	= "10";				// Service Version
+	var bSync	= false;				// 동기/비동기 (Default = false)
+	var bError	= true;				// 에러메시지 Alert 여부(Default = true)
+
+	// 세션데이터가 필요한 경우에, gfn_CallServiceWithSessionInfo 호출
+	gfn_CallServiceWithSessionInfo(srvId,url,inDsList,outDsList,CallBackFunc,version,bSync,bError);
+}
+
+function grd_SupAsAddrList_OnHeadClick(obj,nCell,nX,nY,nPivotIndex) {
+	gfn_SetGridSort(obj, nCell);
+}
+
+function PRD_SupAsAddrChg_P_OnUnloadCompleted(obj) {
+	gfn_Unload(obj);
+}
+
+function grd_SupAsAddrList_OnCellDblClick(obj,nRow,nCell,nX,nY,nPivotIndex) {
+	if(btn_Sel.Visible == true) { // 선택버튼이 보여지는 상황이라면
+		parent.ds_SupAsAddrList_P.ClearData();
+		parent.ds_SupAsAddrList_P.AddRow();
+		parent.ds_SupAsAddrList_P.CopyRow(0, ds_SupAsAddrList, nRow);
+		
+		close();
+	}
+}
+
+function grd_SupAsAddrList_OnMouseOver(obj,nPosX,nPosY,nRow,nCell,nPivotIndex) {
+	grd_SupAsAddrList.ToolTipType = "CellBottom";
+	if(nCell == 4) {
+		grd_SupAsAddrList.ToolTipText = ds_SupAsAddrList.GetColumn(nRow, "asCentNm"); // AS센터명 툴팁
+		
+	}else if(nCell == 6) {	
+		grd_SupAsAddrList.ToolTipText = ds_SupAsAddrList.GetColumn(nRow, "noteCntnt"); // 비고 툴팁
+		
+	}else if(nCell == 8) {
+		//grd_SupAsAddrList.ToolTipText = ds_SupAsAddrList.GetColumn(nRow, "baseAddr")+" "+ds_SupAsAddrList.GetColumn(nRow, "dtlAddr"); // 주소 툴팁
+		grd_SupAsAddrList.ToolTipText = fn_addr(nRow) ; //신주소고정현 201312131  마우스 오버시 전환주소표시
+	}else if(nCell == 9) {
+		//grd_SupAsAddrList.ToolTipText = ds_SupAsAddrList.GetColumn(nRow, "baseAddr")+" "+ds_SupAsAddrList.GetColumn(nRow, "dtlAddr"); // 주소 툴팁
+		grd_SupAsAddrList.ToolTipText = fn_addr(nRow) ; //신주소고정현 201312131  마우스 오버시 전환주소표시
+	}else {
+		grd_SupAsAddrList.ToolTipText = "";
+	}
+}
+//신주소고정현 20131213 마우스오버시 전환주소표시
+function fn_addr(nRow){
+		
+   var dsObj = ds_SupAsAddrList; 
+   var toolTipText = ''; 
+
+	if( !gfn_IsNull(dsObj.GetColumn(nRow, "useBaseAddr"))){
+		
+		var roadNmAddrUseYn = dsObj.GetColumn(nRow, "roadNmAddrUseYn") ; //도로명사용여부
+		toolTipText = iif( roadNmAddrUseYn =='Y', '도로명주소 : ', '지번주소    : ') 
+					+ dsObj.GetColumn(nRow, "useBaseAddr")  + ' ' +  dsObj.GetColumn(nRow, "useDtlAddr")
+					+ iif( roadNmAddrUseYn =='Y', '\n지번주소    : ', '\n도로명주소 : ') ;
+					
+		if( !gfn_IsNull( dsObj.GetColumn(nRow, "chgBaseAddr")) 
+				&& dsObj.GetColumn(nRow, "useBaseAddr") != dsObj.GetColumn(nRow, "chgBaseAddr") ) 
+		{
+			toolTipText += dsObj.GetColumn(nRow, "chgBaseAddr") + ' ' + dsObj.GetColumn(nRow, "chgDtlAddr") ;  //변환된주소
+		}else{
+			toolTipText += '없음';
+		}
+	}
+	return toolTipText; 
+	
+}
+
+// 취소버튼 클릭
+function btn_Cancel_OnClick(obj) {
+	var selRow = ds_SupAsAddrList.GetCurrow();
+		
+	if(ds_SupAsAddrList.GetRowType(selectRow) == "insert") {
+		ds_SupAsAddrList.DeleteRow(selectRow);
+		newCel = 0;
+	}else {
+		fn_getSupAsAddrList();
+		//ds_SupAsAddrListBak.CopyToRow(selectRow, ds_SupAsAddrList, selectRow);
+		ds_SupAsAddrListBak.CopyToRow(ds_SupAsAddrList);
+	}
+	
+	selectRow = -1;
+	
+	ds_SupAsAddrList.SetColumn(selRow, "edtYn", "0");
+	ds_SupAsAddrList.SetColumn(selRow, "chk", "0");
+	btn_Save.Visible = false;
+	btn_sel.Visible = true;
+}
+
+function grd_SupAsAddrList_OnCellPosChanged(obj,nRow,nCell,nOldRow,nOldCell,nPivotIndex,nOldPivotIndex) {
+	if(nCell == 8) {
+		var baseAddr = ds_SupAsAddrList.GetColumn(nRow, "useBaseAddr"); //ds_SupAsAddrList.GetColumn(nRow, "baseAddr");  //20131220 고정현 
+					
+		if(baseAddr == "예) 동,주소를 입력하세요") {
+			ds_SupAsAddrList.SetColumn(nRow, "useBaseAddr", "");
+		}
+		
+	}else if(nCell == 9) {
+		var dtlAddr = ds_SupAsAddrList.GetColumn(nRow,"useDtlAddr"); //ds_SupAsAddrList.GetColumn(nRow,"dtlAddr");   //20131220 고정현 
+		
+		if(dtlAddr == "나머지 주소를 입력하세요") {
+			ds_SupAsAddrList.SetColumn(nRow,"useDtlAddr","");
+		}
+	}
+	
+	if(nOldCell == 8) {
+		var baseAddr = ds_SupAsAddrList.GetColumn(nRow, "useBaseAddr"); //ds_SupAsAddrList.GetColumn(nRow, "baseAddr");  //20131220 고정현 
+					
+		if(gfn_IsNull(baseAddr)) {
+			ds_SupAsAddrList.SetColumn(nRow, "useBaseAddr", "예) 동,주소를 입력하세요");
+		}
+		
+	}else if(nOldCell == 9) {
+		var dtlAddr = ds_SupAsAddrList.GetColumn(nRow,"useDtlAddr"); //ds_SupAsAddrList.GetColumn(nRow,"dtlAddr");   //20131220 고정현 
+		
+		if(gfn_IsNull(dtlAddr)) {
+			ds_SupAsAddrList.SetColumn(nRow, "useDtlAddr", "나머지 주소를 입력하세요");
+		}
+	}
+}
+
+function PRD_SupAsAddrChg_P_OnKeyDown(obj,objSenderObj,nChar,bShift,bControl,bAlt,nLLParam,nHLParam) {
+	gfn_OnKeyDown(obj,objSenderObj,nChar,bShift,bControl,bAlt,nLLParam,nHLParam);
+}
+]]></Script>
+</Window>
