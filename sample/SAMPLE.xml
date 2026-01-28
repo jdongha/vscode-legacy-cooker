@@ -1,0 +1,851 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window>
+	<Form Height="900" Id="FARM_AnimalMng_M" Left="8" OnKeyDown="FARM_AnimalMng_M_OnKeyDown" OnLoadCompleted="FARM_AnimalMng_M_OnLoadCompleted" OnUnloadCompleted="FARM_AnimalMng_M_OnUnloadCompleted" PidAttrib="7" Title="동물농장 관리" ToolTipFont="Default,0" Top="8" UserData="auth=FARM001" Ver="1.0" Width="1280" WorkArea="true">
+		<Datasets>
+			<Dataset DataSetType="Dataset" Id="ds_AnimalQryCond" UseClientLayout="1">
+				<Contents>
+					<colinfo id="animalId" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalName" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalType" size="256" summ="default" type="STRING"/>
+					<colinfo id="qryGbn" size="256" summ="default" type="STRING"/>
+					<colinfo id="qryGbnVal" size="256" summ="default" type="STRING"/>
+					<colinfo id="cdnmGbn" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+			
+			<!-- 모든 타입을 포함하는 예제 Dataset -->
+			<Dataset DataSetType="Dataset" Id="ds_AllTypesExample" UseClientLayout="1">
+				<Contents>
+					<colinfo id="strField" size="256" summ="default" type="STRING"/>
+					<colinfo id="decimalField" size="18,2" summ="default" type="DECIMAL"/>
+					<colinfo id="intField" size="10" summ="default" type="INT"/>
+					<colinfo id="floatField" size="18,4" summ="default" type="FLOAT"/>
+					<colinfo id="doubleField" size="18,8" summ="default" type="DOUBLE"/>
+					<colinfo id="dateField" size="10" summ="default" type="DATE"/>
+					<colinfo id="datetimeField" size="19" summ="default" type="DATETIME"/>
+					<colinfo id="timeField" size="8" summ="default" type="TIME"/>
+					<colinfo id="booleanField" size="1" summ="default" type="BOOLEAN"/>
+					<colinfo id="blobField" size="0" summ="default" type="BLOB"/>
+					<colinfo id="clobField" size="0" summ="default" type="CLOB"/>
+					<colinfo id="variantField" size="0" summ="default" type="VARIANT"/>
+				</Contents>
+			</Dataset>
+			
+			<Dataset DataSetType="Dataset" Id="ds_AnimalList" OnLoadCompleted="ds_AnimalList_OnLoadCompleted" OnRowPosChanged="ds_AnimalList_OnRowPosChanged" UseClientLayout="1">
+				<Contents>
+					<colinfo id="animalName" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalId" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalType" size="256" summ="default" type="STRING"/>
+					<colinfo id="age" size="256" summ="default" type="STRING"/>
+					<colinfo id="weight" size="256" summ="default" type="STRING"/>
+					<colinfo id="healthStatus" size="256" summ="default" type="STRING"/>
+					<colinfo id="status" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusReason" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusCode" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="chk" size="256" summ="default" type="STRING"/>
+					<colinfo id="penNumber" size="256" summ="default" type="STRING"/>
+					<colinfo id="feedType" size="256" summ="default" type="STRING"/>
+					<colinfo id="isActive" size="256" summ="default" type="STRING"/>
+					<record>
+						<animalName>돼지</animalName>
+						<animalId>PIG001</animalId>
+						<animalType>돼지</animalType>
+						<age>2</age>
+						<weight>150</weight>
+						<healthStatus>건강</healthStatus>
+						<status>활동중</status>
+						<statusReason>정상</statusReason>
+						<statusCode>ACTIVE</statusCode>
+						<statusDate>2024-01-15 10:30:00</statusDate>
+						<chk>0</chk>
+						<penNumber>PEN-01</penNumber>
+						<feedType>사료</feedType>
+						<isActive>Y</isActive>
+					</record>
+					<record>
+						<animalName>소</animalName>
+						<animalId>COW002</animalId>
+						<animalType>소</animalType>
+						<age>5</age>
+						<weight>450</weight>
+						<healthStatus>건강</healthStatus>
+						<status>활동중</status>
+						<statusReason>정상</statusReason>
+						<statusCode>ACTIVE</statusCode>
+						<statusDate>2024-01-16 14:20:00</statusDate>
+						<chk>0</chk>
+						<penNumber>PEN-02</penNumber>
+						<feedType>건초</feedType>
+						<isActive>Y</isActive>
+					</record>
+					<record>
+						<animalName>닭</animalName>
+						<animalId>CHK003</animalId>
+						<animalType>닭</animalType>
+						<age>1</age>
+						<weight>2</weight>
+						<healthStatus>주의</healthStatus>
+						<status>휴식중</status>
+						<statusReason>건강검진</statusReason>
+						<statusCode>REST</statusCode>
+						<statusDate>2024-01-17 09:15:00</statusDate>
+						<chk>0</chk>
+						<penNumber>PEN-03</penNumber>
+						<feedType>곡물</feedType>
+						<isActive>Y</isActive>
+					</record>
+					<record>
+						<animalName>양</animalName>
+						<animalId>SHP004</animalId>
+						<animalType>양</animalType>
+						<age>3</age>
+						<weight>60</weight>
+						<healthStatus>건강</healthStatus>
+						<status>활동중</status>
+						<statusReason>정상</statusReason>
+						<statusCode>ACTIVE</statusCode>
+						<statusDate>2024-01-18 11:45:00</statusDate>
+						<chk>0</chk>
+						<penNumber>PEN-04</penNumber>
+						<feedType>풀</feedType>
+						<isActive>Y</isActive>
+					</record>
+					<record>
+						<animalName>말</animalName>
+						<animalId>HRS005</animalId>
+						<animalType>말</animalType>
+						<age>7</age>
+						<weight>350</weight>
+						<healthStatus>건강</healthStatus>
+						<status>활동중</status>
+						<statusReason>정상</statusReason>
+						<statusCode>ACTIVE</statusCode>
+						<statusDate>2024-01-19 16:00:00</statusDate>
+						<chk>0</chk>
+						<penNumber>PEN-05</penNumber>
+						<feedType>건초</feedType>
+						<isActive>Y</isActive>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_AnimalDetail" UseClientLayout="1">
+				<Contents>
+					<colinfo id="animalName" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalId" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalType" size="256" summ="default" type="STRING"/>
+					<colinfo id="age" size="256" summ="default" type="STRING"/>
+					<colinfo id="weight" size="256" summ="default" type="STRING"/>
+					<colinfo id="healthStatus" size="256" summ="default" type="STRING"/>
+					<colinfo id="penNumber" size="256" summ="default" type="STRING"/>
+					<colinfo id="feedType" size="256" summ="default" type="STRING"/>
+					<colinfo id="feedAmount" size="256" summ="default" type="STRING"/>
+					<colinfo id="caretakerName" size="256" summ="default" type="STRING"/>
+					<colinfo id="caretakerId" size="256" summ="default" type="STRING"/>
+					<colinfo id="caretakerPhone" size="256" summ="default" type="STRING"/>
+					<colinfo id="birthDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="arrivalDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="vaccinationStatus" size="256" summ="default" type="STRING"/>
+					<colinfo id="lastCheckupDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="nextCheckupDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="breedingStatus" size="256" summ="default" type="STRING"/>
+					<colinfo id="milkProduction" size="256" summ="default" type="STRING"/>
+					<colinfo id="eggProduction" size="256" summ="default" type="STRING"/>
+					<colinfo id="notes" size="256" summ="default" type="STRING"/>
+					<colinfo id="isActive" size="256" summ="default" type="STRING"/>
+					<colinfo id="status" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusReason" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusDate" size="256" summ="default" type="STRING"/>
+					<record>
+						<animalName>돼지</animalName>
+						<animalId>PIG001</animalId>
+						<animalType>돼지</animalType>
+						<age>2</age>
+						<weight>150</weight>
+						<healthStatus>건강</healthStatus>
+						<penNumber>PEN-01</penNumber>
+						<feedType>사료</feedType>
+						<feedAmount>5</feedAmount>
+						<caretakerName>김농부</caretakerName>
+						<caretakerId>FARMER001</caretakerId>
+						<caretakerPhone>010-1234-5678</caretakerPhone>
+						<birthDate>2022-03-15</birthDate>
+						<arrivalDate>2022-05-20</arrivalDate>
+						<vaccinationStatus>완료</vaccinationStatus>
+						<lastCheckupDate>2024-01-10</lastCheckupDate>
+						<nextCheckupDate>2024-04-10</nextCheckupDate>
+						<breedingStatus>비번식</breedingStatus>
+						<milkProduction></milkProduction>
+						<eggProduction></eggProduction>
+						<notes>활발하고 건강함</notes>
+						<isActive>Y</isActive>
+						<status>활동중</status>
+						<statusReason>정상</statusReason>
+						<statusDate>2024-01-15 10:30:00</statusDate>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_AnimalQryCondtoDtl" UseClientLayout="1">
+				<Contents>
+					<colinfo id="animalId" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalName" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalType" size="256" summ="default" type="STRING"/>
+					<colinfo id="qryGbn" size="256" summ="default" type="STRING"/>
+					<colinfo id="qryGbnVal" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_AnimalTypeCode">
+				<Contents>
+					<colinfo id="cmmCd" size="256" summ="default" type="STRING"/>
+					<colinfo id="cdVal" size="256" summ="default" type="STRING"/>
+					<record>
+						<cmmCd>PIG</cmmCd>
+						<cdVal>돼지</cdVal>
+					</record>
+					<record>
+						<cmmCd>COW</cmmCd>
+						<cdVal>소</cdVal>
+					</record>
+					<record>
+						<cmmCd>CHK</cmmCd>
+						<cdVal>닭</cdVal>
+					</record>
+					<record>
+						<cmmCd>SHP</cmmCd>
+						<cdVal>양</cdVal>
+					</record>
+					<record>
+						<cmmCd>HRS</cmmCd>
+						<cdVal>말</cdVal>
+					</record>
+					<record>
+						<cmmCd>DUCK</cmmCd>
+						<cdVal>오리</cdVal>
+					</record>
+					<record>
+						<cmmCd>GOAT</cmmCd>
+						<cdVal>염소</cdVal>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_HealthStatusCode">
+				<Contents>
+					<colinfo id="cmmCd" size="256" summ="default" type="STRING"/>
+					<colinfo id="cdVal" size="256" summ="default" type="STRING"/>
+					<record>
+						<cmmCd>HEALTHY</cmmCd>
+						<cdVal>건강</cdVal>
+					</record>
+					<record>
+						<cmmCd>WARNING</cmmCd>
+						<cdVal>주의</cdVal>
+					</record>
+					<record>
+						<cmmCd>SICK</cmmCd>
+						<cdVal>병약</cdVal>
+					</record>
+					<record>
+						<cmmCd>RECOVERING</cmmCd>
+						<cdVal>회복중</cdVal>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_FeedTypeCode">
+				<Contents>
+					<colinfo id="cmmCd" size="256" summ="default" type="STRING"/>
+					<colinfo id="cdVal" size="256" summ="default" type="STRING"/>
+					<record>
+						<cmmCd>FEED</cmmCd>
+						<cdVal>사료</cdVal>
+					</record>
+					<record>
+						<cmmCd>HAY</cmmCd>
+						<cdVal>건초</cdVal>
+					</record>
+					<record>
+						<cmmCd>GRAIN</cmmCd>
+						<cdVal>곡물</cdVal>
+					</record>
+					<record>
+						<cmmCd>GRASS</cmmCd>
+						<cdVal>풀</cdVal>
+					</record>
+					<record>
+						<cmmCd>MIXED</cmmCd>
+						<cdVal>혼합</cdVal>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_StatusCode">
+				<Contents>
+					<colinfo id="cmmCd" size="256" summ="default" type="STRING"/>
+					<colinfo id="cdVal" size="256" summ="default" type="STRING"/>
+					<record>
+						<cmmCd>ACTIVE</cmmCd>
+						<cdVal>활동중</cdVal>
+					</record>
+					<record>
+						<cmmCd>REST</cmmCd>
+						<cdVal>휴식중</cdVal>
+					</record>
+					<record>
+						<cmmCd>TREATMENT</cmmCd>
+						<cdVal>치료중</cdVal>
+					</record>
+					<record>
+						<cmmCd>QUARANTINE</cmmCd>
+						<cdVal>격리중</cdVal>
+					</record>
+					<record>
+						<cmmCd>RETIRED</cmmCd>
+						<cdVal>은퇴</cdVal>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_CondGbn">
+				<Contents>
+					<colinfo id="gbn" size="256" summ="default" type="STRING"/>
+					<colinfo id="gbnVal" size="256" summ="default" type="STRING"/>
+					<record>
+						<gbn>ID</gbn>
+						<gbnVal>동물ID</gbnVal>
+					</record>
+					<record>
+						<gbn>NAME</gbn>
+						<gbnVal>동물명</gbnVal>
+					</record>
+					<record>
+						<gbn>TYPE</gbn>
+						<gbnVal>동물종류</gbnVal>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset CanColumnChange="ds_AnimalAttributeList_CanColumnChange" DataSetType="Dataset" Id="ds_AnimalAttributeList" OnColumnChanged="ds_AnimalAttributeList_OnColumnChanged">
+				<Contents>
+					<colinfo id="attrAnimalId" size="256" summ="default" type="STRING"/>
+					<colinfo id="attrAnimalName" size="256" summ="default" type="STRING"/>
+					<colinfo id="color" size="256" summ="default" type="STRING"/>
+					<colinfo id="size" size="256" summ="default" type="STRING"/>
+					<colinfo id="gender" size="256" summ="default" type="STRING"/>
+					<colinfo id="breed" size="256" summ="default" type="STRING"/>
+					<colinfo id="healthScore" size="256" summ="default" type="STRING"/>
+					<colinfo id="activityLevel" size="256" summ="default" type="STRING"/>
+					<colinfo id="status" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusReason" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusCode" size="256" summ="default" type="STRING"/>
+					<colinfo id="chk" size="256" summ="default" type="STRING"/>
+					<colinfo id="attrVal1" size="256" summ="default" type="STRING"/>
+					<colinfo id="attrVal2" size="256" summ="default" type="STRING"/>
+					<colinfo id="attrVal3" size="256" summ="default" type="STRING"/>
+					<colinfo id="attrVal4" size="256" summ="default" type="STRING"/>
+					<record>
+						<attrAnimalId>PIG001-BLACK</attrAnimalId>
+						<attrAnimalName>검은돼지</attrAnimalName>
+						<color>검정</color>
+						<size>대형</size>
+						<gender>수컷</gender>
+						<breed>베리셔</breed>
+						<healthScore>95</healthScore>
+						<activityLevel>높음</activityLevel>
+						<status>활동중</status>
+						<statusDate>2024-01-15 10:30:00</statusDate>
+						<statusReason>정상</statusReason>
+						<statusCode>ACTIVE</statusCode>
+						<chk>0</chk>
+						<attrVal1>검정</attrVal1>
+						<attrVal2>대형</attrVal2>
+						<attrVal3>수컷</attrVal3>
+						<attrVal4>베리셔</attrVal4>
+					</record>
+					<record>
+						<attrAnimalId>PIG001-WHITE</attrAnimalId>
+						<attrAnimalName>흰돼지</attrAnimalName>
+						<color>흰색</color>
+						<size>중형</size>
+						<gender>암컷</gender>
+						<breed>요크셔</breed>
+						<healthScore>88</healthScore>
+						<activityLevel>보통</activityLevel>
+						<status>활동중</status>
+						<statusDate>2024-01-15 10:30:00</statusDate>
+						<statusReason>정상</statusReason>
+						<statusCode>ACTIVE</statusCode>
+						<chk>0</chk>
+						<attrVal1>흰색</attrVal1>
+						<attrVal2>중형</attrVal2>
+						<attrVal3>암컷</attrVal3>
+						<attrVal4>요크셔</attrVal4>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_PenList" UseClientLayout="1">
+				<Contents>
+					<colinfo id="penId" size="256" summ="default" type="STRING"/>
+					<colinfo id="penName" size="256" summ="default" type="STRING"/>
+					<colinfo id="penType" size="256" summ="default" type="STRING"/>
+					<colinfo id="capacity" size="256" summ="default" type="STRING"/>
+					<colinfo id="currentCount" size="256" summ="default" type="STRING"/>
+					<colinfo id="location" size="256" summ="default" type="STRING"/>
+					<colinfo id="isAvailable" size="256" summ="default" type="STRING"/>
+					<colinfo id="chk" size="256" summ="default" type="STRING"/>
+					<record>
+						<penId>PEN-01</penId>
+						<penName>돼지 우리 1호</penName>
+						<penType>돼지</penType>
+						<capacity>10</capacity>
+						<currentCount>8</currentCount>
+						<location>동쪽 구역</location>
+						<isAvailable>Y</isAvailable>
+						<chk>0</chk>
+					</record>
+					<record>
+						<penId>PEN-02</penId>
+						<penName>소 우리 1호</penName>
+						<penType>소</penType>
+						<capacity>5</capacity>
+						<currentCount>3</currentCount>
+						<location>서쪽 구역</location>
+						<isAvailable>Y</isAvailable>
+						<chk>0</chk>
+					</record>
+					<record>
+						<penId>PEN-03</penId>
+						<penName>닭장 1호</penName>
+						<penType>닭</penType>
+						<capacity>50</capacity>
+						<currentCount>45</currentCount>
+						<location>남쪽 구역</location>
+						<isAvailable>Y</isAvailable>
+						<chk>0</chk>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_CaretakerList" UseClientLayout="1">
+				<Contents>
+					<colinfo id="caretakerId" size="256" summ="default" type="STRING"/>
+					<colinfo id="caretakerName" size="256" summ="default" type="STRING"/>
+					<colinfo id="caretakerPhone" size="256" summ="default" type="STRING"/>
+					<colinfo id="specialty" size="256" summ="default" type="STRING"/>
+					<colinfo id="experience" size="256" summ="default" type="STRING"/>
+					<colinfo id="isActive" size="256" summ="default" type="STRING"/>
+					<colinfo id="chk" size="256" summ="default" type="STRING"/>
+					<record>
+						<caretakerId>FARMER001</caretakerId>
+						<caretakerName>김농부</caretakerName>
+						<caretakerPhone>010-1234-5678</caretakerPhone>
+						<specialty>돼지, 소</specialty>
+						<experience>10년</experience>
+						<isActive>Y</isActive>
+						<chk>0</chk>
+					</record>
+					<record>
+						<caretakerId>FARMER002</caretakerId>
+						<caretakerName>이농부</caretakerName>
+						<caretakerPhone>010-2345-6789</caretakerPhone>
+						<specialty>닭, 오리</specialty>
+						<experience>5년</experience>
+						<isActive>Y</isActive>
+						<chk>0</chk>
+					</record>
+					<record>
+						<caretakerId>FARMER003</caretakerId>
+						<caretakerName>박농부</caretakerName>
+						<caretakerPhone>010-3456-7890</caretakerPhone>
+						<specialty>양, 염소</specialty>
+						<experience>8년</experience>
+						<isActive>Y</isActive>
+						<chk>0</chk>
+					</record>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_ModifyAnimalStatus">
+				<Contents>
+					<colinfo id="animalId" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalName" size="256" summ="default" type="STRING"/>
+					<colinfo id="animalType" size="256" summ="default" type="STRING"/>
+					<colinfo id="status" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusCode" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusReason" size="256" summ="default" type="STRING"/>
+					<colinfo id="statusDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="caretakerId" size="256" summ="default" type="STRING"/>
+					<colinfo id="notes" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_Result" UseClientLayout="1">
+				<Contents>
+					<colinfo id="retMsg" size="256" summ="default" type="STRING"/>
+					<colinfo id="retCd" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_FeedSchedule">
+				<Contents>
+					<colinfo id="animalId" size="256" summ="default" type="STRING"/>
+					<colinfo id="feedType" size="256" summ="default" type="STRING"/>
+					<colinfo id="feedAmount" size="256" summ="default" type="STRING"/>
+					<colinfo id="feedTime" size="256" summ="default" type="STRING"/>
+					<colinfo id="scheduleDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="isCompleted" size="256" summ="default" type="STRING"/>
+					<colinfo id="caretakerId" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+			<Dataset DataSetType="Dataset" Id="ds_VaccinationRecord">
+				<Contents>
+					<colinfo id="animalId" size="256" summ="default" type="STRING"/>
+					<colinfo id="vaccineType" size="256" summ="default" type="STRING"/>
+					<colinfo id="vaccinationDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="nextDueDate" size="256" summ="default" type="STRING"/>
+					<colinfo id="veterinarian" size="256" summ="default" type="STRING"/>
+					<colinfo id="notes" size="256" summ="default" type="STRING"/>
+				</Contents>
+			</Dataset>
+		</Datasets>
+		<Div Height="794" Id="div_AnimalDetail" Left="30" TabOrder="11" Text="동물 상세정보" Top="433" Width="1150">
+			<Contents>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_animalName" TabOrder="4" Top="231" Width="153"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_animalName" Left="20" TabOrder="32" Text="동물명" Top="240" VAlign="Middle" Width="91"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_animalName" Left="152" TabOrder="4" Top="231" Width="144"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="animalName" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_animalName" Left="158" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="4" Top="236" UserData="required" Width="411"></Edit>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_animalId" TabOrder="4" Top="260" Width="153"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_animalId" Left="20" TabOrder="32" Text="동물ID" Top="269" VAlign="Middle" Width="91"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_animalId" Left="152" TabOrder="4" Top="260" Width="144"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="animalId" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_animalId" Left="158" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="4" Top="265" UserData="required" Width="126"></Edit>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_animalType" Left="295" TabOrder="4" Top="260" Width="141"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_animalType" Left="315" TabOrder="32" Text="동물종류" Top="269" VAlign="Middle" Width="115"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_animalType" Left="435" TabOrder="4" Top="260" Width="143"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="animalType" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_animalType" Left="441" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="11" Top="263" UserData="required" Width="118"></Edit>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_age" TabOrder="4" Top="289" Width="153"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_age" Left="20" TabOrder="32" Text="나이" Top="298" VAlign="Middle" Width="91"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_age" Left="152" TabOrder="4" Top="289" Width="144"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="age" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_age" Left="158" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="19" Top="294" UserData="required" Width="126"></Edit>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_weight" Left="295" TabOrder="4" Top="289" Width="141"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_weight" Left="315" TabOrder="32" Text="체중(kg)" Top="298" VAlign="Middle" Width="115"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_weight" Left="435" TabOrder="4" Top="289" Width="143"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="weight" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_weight" Left="441" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="26" Top="292" UserData="required" Width="118"></Edit>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_healthStatus" TabOrder="4" Top="318" Width="153"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_healthStatus" Left="20" TabOrder="32" Text="건강상태" Top="327" VAlign="Middle" Width="91"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_healthStatus" Left="152" TabOrder="4" Top="318" Width="144"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="healthStatus" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_healthStatus" Left="158" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="32" Top="323" UserData="required" Width="126"></Edit>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_penNumber" Left="295" TabOrder="4" Top="318" Width="141"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_penNumber" Left="315" TabOrder="32" Text="우리번호" Top="327" VAlign="Middle" Width="115"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_penNumber" Left="435" TabOrder="4" Top="318" Width="143"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="penNumber" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_penNumber" Left="441" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="33" Top="323" UserData="required" Width="126"></Edit>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_caretakerName" TabOrder="4" Top="347" Width="153"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_caretakerName" Left="20" TabOrder="32" Text="담당자명" Top="356" VAlign="Middle" Width="91"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_caretakerName" Left="152" TabOrder="4" Top="347" Width="144"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="caretakerName" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_caretakerName" Left="158" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="44" Top="352" UserData="required" Width="126"></Edit>
+				<Static BKColor="user10" Border="Flat" BorderColor="user27" Font="돋움,9" Height="30" Id="st_AnimalDetail_h_caretakerPhone" Left="295" TabOrder="4" Top="347" Width="141"></Static>
+				<Static Color="user1" Font="돋움,9" Height="12" Id="fntst_AnimalDetail_h_caretakerPhone" Left="315" TabOrder="32" Text="담당자연락처" Top="356" VAlign="Middle" Width="115"></Static>
+				<Static BKColor="white" Border="Flat" BorderColor="user27" Height="30" Id="st_AnimalDetail_c_caretakerPhone" Left="435" TabOrder="4" Top="347" Width="143"></Static>
+				<Edit BindDataset="ds_AnimalDetail" BKColor="white" Border="None" BorderColor="user15" Column="caretakerPhone" DisableBKColor="white" DisableColor="black" Height="20" Id="ed_caretakerPhone" Left="441" LeftMargin="4" Readonly="TRUE" RightMargin="4" Style="edit_read" TabOrder="51" Top="352" UserData="required" Width="126"></Edit>
+			</Contents>
+		</Div>
+		<Div DisableBKColor="white" Font="굴림,8" Height="120" Id="gDiv_nav" Left="30" TabOrder="68" Text="Div0" Url="MAIN::NAVI.xml" Width="1150">
+			<Contents></Contents>
+		</Div>
+		<Image Height="23" Id="Image0" ImageID="bu_pageTitle1" Left="30" TabOrder="3" Top="130" Width="30"></Image>
+		<Shape BKColor="user17" Bottom="159" Height="1" Id="Shape3" Left="30" LineWidth="0" Right="1180" RoundWidth="0" TabOrder="3" Top="158" Type="Rectangle" Width="1150"></Shape>
+		<Static Height="23" Id="Title0" Left="65" Style="pageTitle" TabOrder="5" Text="동물농장 관리" Top="130" Width="450"></Static>
+		<Shape BKColor="user11" Bottom="184" Height="1" Id="Shape1" Left="30" LineColor="user11" LineWidth="0" Right="1180" RoundWidth="0" TabOrder="38" Top="183" Type="Rectangle" Width="1150"></Shape>
+		<Div BKColor="user10" BorderColor="user27" Height="36" Id="div_AnimalQryCond" Left="30" TabOrder="7" Text="Div0" Top="184" Width="1150">
+			<Contents>
+				<Static Color="user2" Font="돋움,9,Bold" Height="11" Id="animal" Left="9" Style="text2" TabOrder="20" Text="동물" Top="12" Width="25"></Static>
+				<Edit BindDataset="ds_AnimalQryCond" BKColor="white" Border="Flat" BorderColor="user22" Column="animalId" DisableBKColor="user28" Height="20" Id="ed_AnimalId" Left="354" LeftMargin="4" OnKillFocus="div_AnimalQryCond_ed_AnimalId_OnKillFocus" RightMargin="4" Style="text1" TabOrder="62" Top="8" TopMargin="2" Visible="FALSE" Width="120"></Edit>
+				<Edit BKColor="white" Border="Flat" BorderColor="user22" DisableBKColor="user28" Height="20" Id="ed_AnimalCodeName" ImeMode="none" Left="164" LeftMargin="4" OnKeyDown="div_AnimalQryCond_ed_AnimalCodeName_OnKeyDown" RightMargin="4" Style="text1" TabOrder="62" Top="8" TopMargin="2" Width="120"></Edit>
+				<Button ButtonStyle="TRUE" Color="white" Height="22" Id="btn_Qry" ImageID="btn_search1" Left="289" LeftMargin="20" OnClick="btn_Qry_OnClick" Style="btn_search" TabOrder="26" Text="조회" Top="7" Width="59"></Button>
+				<Combo BindDataset="ds_AnimalQryCond" BKColor="white" Border="Flat" BorderColor="user22" CodeColumn="gbn" Column="cdnmGbn" DataColumn="gbnVal" DisableBKColor="user28" DisplayRowCnt="5" Height="20" Id="cmb_CondGbn" INDEX="0" InnerDataset="ds_CondGbn" Left="40" OnChanged="div_AnimalQryCond_cmb_CondGbn_OnChanged" Style="text1" TabOrder="5" Top="7" Width="120"></Combo>
+			</Contents>
+		</Div>
+		<Grid AutoEnter="TRUE" AutoFit="TRUE" BindDataset="ds_AnimalList" BkColor2="default" BkSelColor="user25" BoldHead="FALSE" Border="None" BorderColor="user3" Bottom="409" ColSizing="TRUE" Editable="TRUE" Enable="true" EndLineColor="default" Face3dColor="#f7f7f7" FillArea="TRUE" HeadBorder="None" HeadHeight="28" Height="140" Hilight3dColor="#f7f7f7" Id="grd_AnimalList" InputPanel="FALSE" Left="30" LineColor="user11" LineType="OnlyHORZ" MinWidth="100" OnCellDBLClick="grd_AnimalList_OnCellDblClick" OnMouseOver="grd_AnimalList_OnMouseOver" OnRButtonDown="grd_AnimalList_OnRButtonDown" Right="1180" RowHeight="28" ScrollCell="true" SelColor="user1" ShadowColor="user6" Style="text1" TabOrder="9" TabStop="true" Top="269" UseDBuff="true" UsePopupMenu="true" UseSelColor="true" Visible="true" VLineColor="default" WheelScrollRow="1" Width="1150">
+			<contents>
+				<format id="Default">
+					<columns>
+						<col width="50"/>
+						<col width="400"/>
+						<col width="100"/>
+						<col width="120"/>
+						<col width="80"/>
+						<col width="170"/>
+						<col width="150"/>
+						<col width="119"/>
+					</columns>
+					<head>
+						<cell bkimagealign="stretch" bkimageid="bg_grid_t1" col="0" display="text"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="1" color="user0" display="text" font="돋움,9" text="동물명"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="2" color="user0" display="text" font="돋움,9" text="동물ID"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="3" color="user0" display="text" font="돋움,9" text="동물종류"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="4" color="user0" display="text" font="돋움,9" text="나이"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="5" color="user0" display="text" font="돋움,9" text="건강상태"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="6" color="user0" display="text" font="돋움,9" text="상태"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="7" color="user0" display="text" font="돋움,9" text="상태변경일시"/>
+					</head>
+					<body>
+						<cell col="0" colid="chk" display="checkbox"/>
+						<cell align="left" col="1" colid="animalName" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="2" colid="animalId" color="user0" display="text" font="돋움,9,Bold,Underline"/>
+						<cell align="center" col="3" colid="animalType" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="4" colid="age" color="user0" display="number" font="돋움,9"/>
+						<cell align="left" col="5" colid="healthStatus" color="user0" display="text" font="돋움,9"/>
+						<cell align="left" col="6" colid="status" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="7" colid="statusDate" color="user0" display="text" font="돋움,9" limit="14" Mask="####-##-##&#32;##:##:##"/>
+					</body>
+				</format>
+			</contents>
+		</Grid>
+		<Shape BKColor="user17" Bottom="353" Height="1" Id="shp_AnimalList2" Left="32" LineWidth="0" Right="1182" TabOrder="49" Top="352" Type="Rectangle" Width="1150"></Shape>
+		<Edit AutoSelect="TRUE" Border="None" CheckLength="Byte" DisableBKColor="white" Enable="FALSE" Height="18" Id="st_AnimalList" Left="41" MaxLength="60" Readonly="TRUE" Style="subTitle" TabOrder="13" Text="동물목록" Top="247" Width="80"></Edit>
+		<Image Height="12" Id="img_AnimalList" ImageID="bu_subTitle1" Left="30" TabOrder="12" Top="251" Width="6"></Image>
+		<Edit AutoSelect="TRUE" Border="None" CheckLength="Byte" DisableBKColor="white" Enable="FALSE" Height="12" Id="st_AnimalList1" Left="127" MaxLength="60" Readonly="TRUE" Style="searchResult" TabOrder="14" Text="(총 5건)" Top="253" Width="300"></Edit>
+		<Edit AutoSelect="TRUE" Border="None" CheckLength="Byte" DisableBKColor="white" Enable="FALSE" Height="18" Id="st_AnimalDetail" Left="41" MaxLength="60" Readonly="TRUE" Style="subTitle" TabOrder="15" Text="동물상세" Top="436" Width="300"></Edit>
+		<Shape BKColor="user17" Bottom="410" Height="1" Id="Shape7" Left="30" LineWidth="0" Right="1180" RoundWidth="0" TabOrder="23" Top="409" Type="Rectangle" Width="1150"></Shape>
+		<Shape BKColor="user11" Bottom="221" Height="1" Id="Shape2" Left="30" LineColor="user11" LineWidth="0" Right="1180" RoundWidth="0" TabOrder="24" Top="220" Type="Rectangle" Width="1150"></Shape>
+		<Grid AutoEnter="TRUE" AutoFit="TRUE" BindDataset="ds_AnimalAttributeList" BkColor2="default" BkSelColor="user25" BoldHead="FALSE" Border="None" BorderColor="user3" Bottom="1405" ColSizing="TRUE" Editable="TRUE" Enable="true" EndLineColor="default" Face3dColor="#f7f7f7" FillArea="TRUE" HeadBorder="None" HeadHeight="28" Height="140" Hilight3dColor="#f7f7f7" Id="grd_AnimalAttributeList" InputPanel="FALSE" Left="30" LineColor="user11" LineType="OnlyHORZ" MinWidth="100" OnHeadClick="grd_AnimalAttributeList_OnHeadClick" OnMouseOver="grd_AnimalAttributeList_OnMouseOver" Right="1180" RowHeight="28" ScrollCell="true" SelColor="user1" ShadowColor="user6" Style="text1" TabOrder="25" TabStop="true" Top="1265" UseDBuff="true" UsePopupMenu="true" UseSelColor="true" Visible="true" VLineColor="default" WheelScrollRow="1" Width="1150">
+			<contents>
+				<format id="Default">
+					<columns>
+						<col width="35"/>
+						<col width="90"/>
+						<col width="130"/>
+						<col width="150"/>
+						<col width="150"/>
+						<col width="70"/>
+						<col width="120"/>
+						<col width="80"/>
+						<col width="117"/>
+						<col width="117"/>
+						<col width="120"/>
+						<col width="120"/>
+					</columns>
+					<head>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="0" color="user0" display="checkbox" edit="checkbox" font="돋움,9"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="1" color="user0" display="text" font="돋움,9" text="속성ID"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="2" color="user0" display="text" font="돋움,9" text="속성명"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="3" color="user0" display="text" font="돋움,9" text="색상"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="4" color="user0" display="text" font="돋움,9" text="크기"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="5" color="user0" display="text" font="돋움,9" text="성별"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="6" color="user0" display="text" font="돋움,9" text="품종"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="7" color="user0" display="text" font="돋움,9" text="건강점수"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="8" color="user0" display="text" font="돋움,9" text="활동수준"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="9" color="user0" display="text" font="돋움,9" text="상태"/>
+						<cell align="center" bkimagealign="stretch" bkimageid="bg_grid_t1" col="10" color="user0" display="text" font="돋움,9" text="상태변경일"/>
+					</head>
+					<body>
+						<cell align="center" col="0" colid="chk" color="user0" display="checkbox" edit="checkbox" font="돋움,9"/>
+						<cell align="center" col="1" colid="attrAnimalId" color="user0" display="text" font="돋움,9"/>
+						<cell align="left" col="2" colid="attrAnimalName" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="3" colid="color" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="4" colid="size" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="5" colid="gender" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="6" colid="breed" color="user0" display="text" font="돋움,9"/>
+						<cell align="right" col="7" colid="healthScore" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="8" colid="activityLevel" color="user0" display="text" font="돋움,9"/>
+						<cell align="left" col="9" colid="status" color="user0" display="text" font="돋움,9"/>
+						<cell align="center" col="10" colid="statusDate" color="user0" display="text" font="돋움,9" Mask="####-##-##&#32;##:##:##"/>
+					</body>
+				</format>
+			</contents>
+		</Grid>
+		<Shape BKColor="user17" Bottom="1406" Height="1" Id="Shape0" Left="30" LineWidth="0" Right="1180" RoundWidth="0" TabOrder="29" Top="1405" Type="Rectangle" Width="1150"></Shape>
+		<Edit AutoSelect="TRUE" Border="None" CheckLength="Byte" DisableBKColor="white" Enable="FALSE" Height="12" Id="st_Count" Left="127" MaxLength="60" Readonly="TRUE" Style="searchResult" TabOrder="28" Text="(총 2건)" Top="1249" Width="300"></Edit>
+		<Edit AutoSelect="TRUE" Border="None" CheckLength="Byte" DisableBKColor="white" Enable="FALSE" Height="18" Id="Edit3" Left="41" MaxLength="60" Readonly="TRUE" Style="subTitle" TabOrder="27" Text="동물속성" Top="1243" Width="80"></Edit>
+		<Image Height="12" Id="Image1" ImageID="bu_subTitle1" Left="30" TabOrder="26" Top="1247" Width="6"></Image>
+		<Static Height="20" Id="st_margin" Left="1136" TabOrder="30" Top="1408" Width="40"></Static>
+	</Form>
+	<Script><![CDATA[
+/**
+ * 샘플::동물농장 관리 시스템 
+ */
+
+#include "js::common.js"
+#include "js::common_cmm.js"
+
+var v_animalId = "";
+
+function FARM_AnimalMng_M_OnLoadCompleted(obj)
+{
+	gfn_Load(obj);
+	fn_Init();
+}
+
+function fn_Init() {
+	fn_InitAllDataSet();
+	fn_InitComboBoxForCommonCode();
+	this.ds_AnimalQryCond.SetColumn(0,"cdnmGbn","ID");
+	div_AnimalQryCond.ed_AnimalCodeName.Number = false;
+	
+	if(!gfn_IsNull(v_animalId)) {
+		div_AnimalQryCond.ed_AnimalCodeName.Text = v_animalId;
+		btn_Qry_OnClick();
+	}
+	
+	div_AnimalQryCond.ed_AnimalCodeName.SetFocus();
+}
+
+function fn_InitAllDataSet() {
+	ds_AnimalQryCond.ClearData();
+	ds_AnimalQryCond.AddRow();
+	ds_AnimalList.ClearData();
+	ds_AnimalList.AddRow();
+	ds_AnimalDetail.ClearData();
+	ds_AnimalDetail.AddRow();
+}
+
+function fn_InitComboBoxForCommonCode() {
+	gfn_AddCmmCdInfo("ds_AnimalTypeCode", "ANIMAL_TYPE");
+	gfn_AddCmmCdInfo("ds_HealthStatusCode", "HEALTH_STATUS");
+	gfn_AddCmmCdInfo("ds_FeedTypeCode", "FEED_TYPE");
+	gfn_AddCmmCdInfo("ds_StatusCode", "ANIMAL_STATUS");
+	gfn_CallCmmCdSetter();
+}
+
+function btn_Qry_OnClick(obj)
+{
+	this.ds_AnimalDetail.DeleteAll();
+	if(length(trim(this.div_AnimalQryCond.ed_AnimalCodeName.Text)) < 1){
+		var comArr = ["div_AnimalQryCond.ed_AnimalCodeName"];
+		var msgArr = ["동물조회조건"];
+		if(!gfn_CheckRequired(comArr, msgArr)) return;
+	}
+	
+	if(this.ds_AnimalQryCond.GetColumn(0,"cdnmGbn") == "ID"){
+		this.ds_AnimalQryCond.SetColumn(0,"animalId",this.div_AnimalQryCond.ed_AnimalCodeName.Text);
+		this.ds_AnimalQryCond.SetColumn(0,"animalName",'');
+	}else if(this.ds_AnimalQryCond.GetColumn(0,"cdnmGbn") == "NAME"){
+		this.ds_AnimalQryCond.SetColumn(0,"animalId",'');
+		this.ds_AnimalQryCond.SetColumn(0,"animalName",this.div_AnimalQryCond.ed_AnimalCodeName.Text);
+	}else{
+		this.ds_AnimalQryCond.SetColumn(0,"animalId",'');
+		this.ds_AnimalQryCond.SetColumn(0,"animalName",'');
+		this.ds_AnimalQryCond.SetColumn(0,"animalType",this.div_AnimalQryCond.ed_AnimalCodeName.Text);
+	}
+	
+	ds_AnimalList.ClearData();
+	ds_AnimalAttributeList.ClearData();
+	st_Count = "(총 0건)";
+	
+	// 샘플 데이터 로드 (실제로는 서버 호출)
+	// 여기서는 샘플 데이터를 직접 설정
+}
+
+function fn_Callback(srvId, ErrorCode, ErrorMsg) {
+	if (ErrorCode < 0) {
+		return;
+	} else {
+		// 샘플 콜백 처리
+	}
+}
+
+function grd_AnimalList_OnCellDblClick(obj,nRow,nCell,nX,nY,nPivotIndex)
+{
+	if(nRow < 0) return;
+	
+	if(Length(ds_AnimalList.GetColumn(nRow,"animalId")) > 0){
+		ds_AnimalQryCondtoDtl.DeleteAll();
+		ds_AnimalQryCondtoDtl.AddRow();
+		ds_AnimalQryCondtoDtl.SetColumn(0,"animalId",ds_AnimalList.GetColumn(nRow,"animalId"));
+		
+		// 샘플 상세 데이터 로드
+	}
+}
+
+function ds_AnimalList_OnLoadCompleted(obj,nErrorCode,strErrorMsg,nReason)
+{
+	st_AnimalList1.Text = "(총 " + obj.RowCount() + "건)";
+}
+
+function div_AnimalQryCond_ed_AnimalId_OnKillFocus(obj)
+{
+	if(length(obj.text) < 1){
+		this.ds_AnimalQryCond.SetColumn(0,"animalName",'');
+	}
+}
+
+function div_AnimalQryCond_ed_AnimalCodeName_OnKeyDown(obj,nChar,bShift,bCtrl, bAlt,LLParam,HLParam)
+{	
+	if(nChar== '13'){
+		btn_Qry_OnClick();
+	}
+}
+
+function div_AnimalQryCond_cmb_CondGbn_OnChanged(obj,strCode,strText,nOldIndex,nNewIndex)
+{
+	if(strCode == 'ID'){
+		div_AnimalQryCond.ed_AnimalCodeName.Number = false;
+	}else{
+		div_AnimalQryCond.ed_AnimalCodeName.Number = false;
+	}
+}
+
+function FARM_AnimalMng_M_OnKeyDown(obj,objSenderObj,nChar,bShift,bControl,bAlt,nLLParam,nHLParam)
+{
+	gfn_OnKeyDown(obj,objSenderObj,nChar,bShift,bControl,bAlt,nLLParam,nHLParam);
+}
+
+function FARM_AnimalMng_M_OnUnloadCompleted(obj)
+{
+	gfn_Unload(obj);
+}
+
+function ds_AnimalList_OnRowPosChanged(obj,nOldRow,nRow)
+{
+	if(nRow < 0 || gfn_IsNull(ds_AnimalList.GetColumn(nRow,"animalId"))){
+		ds_AnimalAttributeList.ClearData();
+		return;
+	}
+	
+	ds_AnimalList.fireevent = false;
+	ds_AnimalList.SetColumn(nOldRow, "chk", "0");
+	ds_AnimalList.SetColumn(nRow, "chk", "1");
+	ds_AnimalList.fireevent = true;
+	
+	// 샘플 속성 데이터 로드
+}
+
+function grd_AnimalList_OnMouseOver(obj,nPosX,nPosY,nRow,nCell,nPivotIndex)
+{
+	if(nCell == 5) {
+		grd_AnimalList.ToolTipText = ds_AnimalList.GetColumn(nRow, "statusReason");
+	} else {
+		grd_AnimalList.ToolTipText = "";
+	}
+}
+
+function grd_AnimalAttributeList_OnMouseOver(obj,nPosX,nPosY,nRow,nCell,nPivotIndex)
+{
+	if(nCell == 2) {
+		grd_AnimalAttributeList.ToolTipText = ds_AnimalAttributeList.GetColumn(nRow, "attrAnimalName");
+	} else {
+		grd_AnimalAttributeList.ToolTipText = "";
+	}
+}
+
+function grd_AnimalList_OnRButtonDown(obj,nPosX,nPosY,nRow,nCell,nPivotIndex)
+{
+	if(nCell == 2) {
+		// 우클릭 메뉴 처리 샘플
+	}
+}
+
+function grd_AnimalAttributeList_OnHeadClick(obj,nCell,nX,nY,nPivotIndex)
+{
+	if(nCell == 0) {
+		var chkVal = obj.GetCellProp("head", nCell, "text");
+		var chkColId = obj.GetCellProp("body", nCell, "ColId");
+		var objDs = object(obj.BindDataSet);
+		gfn_SetGrdChk(obj, nCell, chkVal, objDs, chkColId);
+	}
+}
+
+function ds_AnimalAttributeList_CanColumnChange(obj,nRow,strColumnID,varOldValue,varNewValue,nPivotIndex)
+{
+	// 샘플 validation
+	return true;
+}
+
+function ds_AnimalAttributeList_OnColumnChanged(obj,nRow,strColumnID,varOldValue,varNewValue,nPivotIndex)
+{
+	// 샘플 변경 이벤트 처리
+}
+
+]]></Script>
+</Window>

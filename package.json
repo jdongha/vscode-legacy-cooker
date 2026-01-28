@@ -1,44 +1,62 @@
 {
-  "name": "mi-to-ts",
-  "displayName": "mi-to-ts",
+  "name": "legacycooker",
+  "displayName": "Legacy Cooker",
   "description": "Convert miPlatform dateset property to typescript type.",
-  "version": "0.0.1",
+  "version": "0.0.4",
+  "license": "MIT",
   "engines": {
-    "vscode": "^1.108.1"
+    "vscode": "^1.60.0"
   },
   "categories": [
     "Other"
   ],
   "activationEvents": [
-    "onCommand:mi-to-ts.generateTypes",
-    "onCommand:mi-to-ts.generateTypesFromExplorer",
-    "onCommand:mi-to-ts.runTest"
+    "onCommand:legacycooker.generateTypes",
+    "onCommand:legacycooker.generateTypesFromExplorer",
+    "onCommand:legacycooker.runTest"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "mi-to-ts.generateTypes",
-        "title": "mi-to-ts: XML에서 TypeScript 타입 생성"
+        "command": "legacycooker.generateTypes",
+        "title": "Legacy Cooker: 마이플랫폼 XML 선택, TypeScript 타입 생성"
       },
       {
-        "command": "mi-to-ts.generateTypesFromExplorer",
-        "title": "TypeScript 타입 생성 (mi-to-ts)"
+        "command": "legacycooker.generateTypesFromExplorer",
+        "title": "Legacy Cooker: TypeScript 타입 생성"
       },
       {
-        "command": "mi-to-ts.runTest",
-        "title": "mi-to-ts: 테스트 실행"
+        "command": "legacycooker.runTest",
+        "title": "legacyCooker: 테스트 실행"
       }
     ],
     "menus": {
       "explorer/context": [
         {
-          "command": "mi-to-ts.generateTypesFromExplorer",
+          "command": "legacycooker.generateTypesFromExplorer",
           "when": "resourceExtname == .xml",
           "group": "1_modification"
         }
       ]
     }
+  },
+  "viewsContainers": {
+    "activitybar": [
+      {
+        "id": "legacycooker",
+        "title": "Legacy Cooker",
+        "icon": "${sparkle}"
+      }
+    ]
+  },
+  "views": {
+    "legacycooker": [
+      {
+        "id": "legacycooker.view",
+        "name": "Legacy Cooker View"
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
@@ -52,10 +70,15 @@
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "vsce:package": "vsce package",
+    "vsce:publish": "vsce publish",
+    "version:patch": "npm version patch --no-git-tag-version",
+    "version:minor": "npm version minor --no-git-tag-version",
+    "version:major": "npm version major --no-git-tag-version"
   },
   "devDependencies": {
-    "@types/vscode": "^1.108.1",
+    "@types/vscode": "^1.60.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
     "typescript-eslint": "^8.52.0",
@@ -64,6 +87,7 @@
     "npm-run-all": "^4.1.5",
     "typescript": "^5.9.3",
     "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2"
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^2.22.0"
   }
 }

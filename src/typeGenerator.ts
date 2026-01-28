@@ -3,6 +3,7 @@
  * ParsedXML을 TypeScript 인터페이스 코드로 변환합니다.
  */
 
+import * as path from 'path';
 import { ParsedXML, Dataset, ColInfo } from './xmlParser';
 import { mapTypeToTS, toCamelCase, generateJSDoc } from './typeMapper';
 
@@ -41,27 +42,101 @@ function generateInterfaceName(datasetId: string): string {
 }
 
 /**
+ * 상수 이름을 생성합니다 (대문자 스네이크 케이스).
+ * 예: ds_ChanlCom -> CHANL_COM_LIST
+ * @param datasetId - Dataset ID
+ * @returns 상수 이름
+ */
+function generateConstantName(datasetId: string): string {
+  // ds_ 또는 다른 접두사 제거
+  let name = datasetId.replace(/^(ds_|tbl_|tb_|in|out)_?/i, '');
+  
+  // PascalCase를 스네이크 케이스로 변환
+  // 예: ChanlCom -> CHANL_COM
+  name = name.replace(/([a-z])([A-Z])/g, '$1_$2'); // 소문자와 대문자 사이에 언더스코어 추가
+  name = name.toUpperCase();
+  
+  return `${name}_LIST`;
+}
+
+
+/**
  * 하나의 Dataset을 TypeScript 인터페이스로 변환합니다.
  * @param dataset - Dataset 객체
- * @returns 생성된 인터페이스 코드
+ * @returns 생성된 인터페이스 코드와 상수 배열 코드
  */
-function generateInterfaceCode(dataset: Dataset): string {
+function generateInterfaceCode(dataset: Dataset): {
+  interfaceCode: string;
+  constantCode: string;
+} {
   const interfaceName = generateInterfaceName(dataset.id);
 
   if (dataset.columns.length === 0) {
-    return `interface ${interfaceName} {\n  [key: string]: any;\n}`;
+    return {
+      interfaceCode: `interface ${interfaceName} {\n  [key: string]: any;\n}`,
+      constantCode: '',
+    };
   }
 
   const properties = dataset.columns
     .map((col) => {
       const propName = toCamelCase(col.id);
-      const tsType = mapTypeToTS(col.type);
-      const jsdoc = generateJSDoc(col.id, col.type, col.size);
+      let tsType: string;
+      
+      // // possibleValues가 있으면 union type으로 생성
+      // if (col.possibleValues && col.possibleValues.length > 0) {
+      //   // 문자열 값들을 리터럴 타입으로 변환
+      //   const literalTypes = col.possibleValues
+      //     .map((val) => {
+      //       // 문자열 값은 따옴표로 감싸기
+      //       const escaped = val.replace(/'/g, "\\'").replace(/"/g, '\\"');
+      //       return `'${escaped}'`;
+      //     })
+      //     .join(' | ');
+      //   tsType = literalTypes;
+      // } else {
+      //   tsType = mapTypeToTS(col.type);
+      // }
+
+      tsType = mapTypeToTS(col.type);
+      
+      const jsdoc = generateJSDoc(col.id, col.type, col.size, col.possibleValues);
       return `  ${jsdoc}\n  ${propName}?: ${tsType};`;
     })
     .join('\n');
 
-  return `interface ${interfaceName} {\n${properties}\n}`;
+  const interfaceCode = `interface ${interfaceName} {\n${properties}\n}`;
+  
+  // record가 있으면 상수 배열도 생성
+  let constantCode = '';
+  if (dataset.records && dataset.records.length > 0) {
+    // Dataset ID를 기반으로 상수 이름 생성
+    const constantName = generateConstantName(dataset.id);
+    const recordObjects = dataset.records.map((record) => {
+      const props = dataset.columns
+        .map((col) => {
+          const propName = toCamelCase(col.id);
+          const value = record[col.id] || '';
+          
+          // 타입에 따라 값 포맷팅
+          const tsType = mapTypeToTS(col.type);
+          if (tsType === 'number' && value !== '') {
+            // 숫자 타입인 경우 따옴표 없이
+            return `    ${propName}: ${value}`;
+          } else {
+            // 문자열 타입인 경우 따옴표로 감싸기
+            const escaped = value.replace(/'/g, "\\'").replace(/"/g, '\\"');
+            return `    ${propName}: '${escaped}'`;
+          }
+        })
+        .join(',\n');
+      return `  {\n${props}\n  }`;
+    });
+    
+    constantCode = `\n\nexport const ${constantName}: ${interfaceName}[] = [\n${recordObjects.join(',\n')}\n];\n`;
+  }
+
+  return { interfaceCode, constantCode };
 }
 
 /**
@@ -70,22 +145,27 @@ function generateInterfaceCode(dataset: Dataset): string {
  * @returns 생성된 타입 배열
  */
 export function generateTypes(parsed: ParsedXML): GeneratedType[] {
-  return parsed.datasets.map((dataset) => ({
-    name: generateInterfaceName(dataset.id),
-    code: generateInterfaceCode(dataset),
-    datasetId: dataset.id,
-  }));
+  return parsed.datasets.map((dataset) => {
+    const { interfaceCode, constantCode } = generateInterfaceCode(dataset);
+    return {
+      name: generateInterfaceName(dataset.id),
+      code: interfaceCode + constantCode,
+      datasetId: dataset.id,
+    };
+  });
 }
 
 /**
  * 여러 ParsedXML을 하나의 모듈로 생성합니다.
  * @param parsedArray - ParsedXML 배열
  * @param filename - 생성할 파일명 (확장자 없음)
+ * @param originalFilePath - 원본 XML 파일 경로 (선택사항)
  * @returns 생성된 모듈
  */
 export function generateModule(
   parsedArray: ParsedXML[],
   filename: string = 'types',
+  originalFilePath?: string,
 ): GeneratedModule {
   const allTypes: GeneratedType[] = [];
 
@@ -102,6 +182,13 @@ export function generateModule(
   // 헤더 작성
   let content = `/**\n`;
   content += ` * Auto-generated TypeScript types from Miplatform XML\n`;
+  if (originalFilePath) {
+    const originalFilename = path.basename(originalFilePath);
+    content += ` * Original filename: ${originalFilename}\n`;
+    content += ` * Original file path: ${originalFilePath}\n`;
+  } else {
+    content += ` * Original filename: ${filename}.xml\n`;
+  }
   content += ` * Generated at: ${new Date().toISOString()}\n`;
   content += ` */\n\n`;
 

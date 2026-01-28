@@ -20,7 +20,7 @@ try {
   const module = generateModule([parsed], 'PRD_SupAsAddrChg_P');
 
   // 출력 디렉토리 생성
-  const outputDir = path.join(__dirname, '../src/types');
+  const outputDir = path.join(__dirname, '../.legacy-cooker/types');
   if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true });
   }
@@ -35,10 +35,10 @@ try {
   });
 
   // 인덱스 파일 저장
-  const indexContent = generateIndexFile([module]);
-  const indexPath = path.join(outputDir, 'index.ts');
-  fs.writeFileSync(indexPath, indexContent, 'utf-8');
-  console.log(`\n✅ 생성됨: ${indexPath}`);
+  // const indexContent = generateIndexFile([module]);
+  // const indexPath = path.join(outputDir, 'index.ts');
+  // fs.writeFileSync(indexPath, indexContent, 'utf-8');
+  // console.log(`\n✅ 생성됨: ${indexPath}`);
 
   console.log('\n🎉 타입 파일 생성 완료!');
   console.log(`📂 출력 디렉토리: ${outputDir}`);

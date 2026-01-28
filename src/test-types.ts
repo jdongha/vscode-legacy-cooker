@@ -51,11 +51,11 @@ try {
   console.log('━'.repeat(70));
 
   // 4. 인덱스 파일 생성 확인
-  console.log('\n4️⃣ 인덱스 파일 생성:');
-  const indexContent = generateIndexFile([module]);
-  console.log('━'.repeat(70));
-  console.log(indexContent);
-  console.log('━'.repeat(70));
+  // console.log('\n4️⃣ 인덱스 파일 생성:');
+  // const indexContent = generateIndexFile([module]);
+  // console.log('━'.repeat(70));
+  // console.log(indexContent);
+  // console.log('━'.repeat(70));
 
   console.log('\n✅ 테스트 완료! 모든 기능이 정상 작동합니다.\n');
 } catch (error) {

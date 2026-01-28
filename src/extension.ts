@@ -4,19 +4,20 @@ import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
 import { parseXML } from './xmlParser';
-import { generateModule, generateIndexFile } from './typeGenerator';
+import { generateModule, generateIndexFile, GeneratedModule } from './typeGenerator';
+import { CookerProvider } from './views';
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
 	// Use the console to output diagnostic information (console.log) and errors (console.error)
 	// This line of code will only be executed once when your extension is activated
-	console.log('🎉 [mi-to-ts] Extension이 활성화되었습니다!');
+	console.log('🎉 [Legacy Cooker] Extension이 활성화되었습니다!');
 	console.log('📦 Extension Context:', context.extensionPath);
 
-	// 1. XML 파일을 선택하여 TypeScript 타입 생성
+	// 1. OS 파일탐색기로 XML 파일을 선택하여 TypeScript 타입 생성
 	const generateTypesCommand = vscode.commands.registerCommand(
-		'mi-to-ts.generateTypes',
+		'legacycooker.generateTypes',
 		async (fileUri?: vscode.Uri) => {
 			try {
 				const xmlFile = fileUri || (await selectXmlFile());
@@ -36,7 +37,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 				// 타입 생성
 				const outputFilename = path.basename(xmlFile.fsPath, '.xml');
-				const module = generateModule([parsed], outputFilename);
+				const module = generateModule([parsed], outputFilename, xmlFile.fsPath);
 
 				// 출력 경로 결정
 				const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
@@ -45,7 +46,7 @@ export function activate(context: vscode.ExtensionContext) {
 					return;
 				}
 
-				const outputDir = path.join(workspaceFolder.uri.fsPath, 'src', 'types');
+				const outputDir = path.join(workspaceFolder.uri.fsPath, '.legacy-cooker', 'types');
 				if (!fs.existsSync(outputDir)) {
 					fs.mkdirSync(outputDir, { recursive: true });
 				}
@@ -53,10 +54,19 @@ export function activate(context: vscode.ExtensionContext) {
 				const outputPath = path.join(outputDir, module.filename);
 				fs.writeFileSync(outputPath, module.content, 'utf-8');
 
-				// 인덱스 파일 생성
-				const indexPath = path.join(outputDir, 'index.ts');
-				const indexContent = generateIndexFile([module]);
-				fs.writeFileSync(indexPath, indexContent, 'utf-8');
+				// 인덱스 파일 생성 - 기존 파일들도 포함
+				// const existingModules = readExistingModules(outputDir);
+				// 중복 제거: 새로 생성한 모듈이 이미 있으면 기존 것을 제거하고 새 것으로 교체
+				// const existingModulesFiltered = existingModules.filter(
+				// 	(m) => m.filename !== module.filename,
+				// );
+				// const allModules = [...existingModulesFiltered, module];
+				// const indexPath = path.join(outputDir, 'index.ts');
+				// const indexContent = generateIndexFile(allModules);
+				// fs.writeFileSync(indexPath, indexContent, 'utf-8');
+
+				// .gitignore에 .legacy-cooker/ 추가 (git을 사용하는 경우)
+				await ensureGitignoreEntry(workspaceFolder.uri.fsPath);
 
 				vscode.window.showInformationMessage(
 					`✅ 타입 생성 완료: ${module.filename}`,
@@ -76,14 +86,14 @@ export function activate(context: vscode.ExtensionContext) {
 
 	// 2. 파일 탐색기 우클릭 메뉴를 통한 타입 생성
 	const generateTypesFromExplorerCommand = vscode.commands.registerCommand(
-		'mi-to-ts.generateTypesFromExplorer',
+		'legacycooker.generateTypesFromExplorer',
 		(fileUri: vscode.Uri) => {
-			vscode.commands.executeCommand('mi-to-ts.generateTypes', fileUri);
+			vscode.commands.executeCommand('legacycooker.generateTypes', fileUri);
 		},
 	);
 
 	// 3. 테스트 명령어
-	const testCommand = vscode.commands.registerCommand('mi-to-ts.runTest', async () => {
+	const testCommand = vscode.commands.registerCommand('legacycooker.runTest', async () => {
 		try {
 			// 테스트는 나중에 구현
 			vscode.window.showInformationMessage('✅ 테스트 모듈이 로드될 준비가 되었습니다.');
@@ -96,8 +106,44 @@ export function activate(context: vscode.ExtensionContext) {
 
 	// 초기 메시지
 	vscode.window.showInformationMessage(
-		'🚀 [mi-to-ts] 활성화되었습니다. 마우스 우클릭으로 XML 파일을 선택하세요.',
+		'🚀 [legacycooker] 활성화되었습니다. 마우스 우클릭으로 XML 파일을 선택하세요.',
 	);
+}
+
+/**
+ * types 폴더에서 기존 모듈 파일들을 읽어옵니다.
+ * @param typesDir - types 폴더 경로
+ * @returns 기존 모듈 배열 (index.ts 제외)
+ */
+function readExistingModules(typesDir: string): GeneratedModule[] {
+	const modules: GeneratedModule[] = [];
+
+	if (!fs.existsSync(typesDir)) {
+		return modules;
+	}
+
+	const files = fs.readdirSync(typesDir);
+	
+	for (const file of files) {
+		// index.ts는 제외하고, .ts 파일만 처리
+		if (file === 'index.ts' || !file.endsWith('.ts')) {
+			continue;
+		}
+
+		const filePath = path.join(typesDir, file);
+		const stats = fs.statSync(filePath);
+		
+		// 디렉토리가 아닌 파일만 처리
+		if (stats.isFile()) {
+			modules.push({
+				filename: file,
+				content: '', // 인덱스 생성에는 filename만 필요
+				types: [], // 인덱스 생성에는 filename만 필요
+			});
+		}
+	}
+
+	return modules;
 }
 
 /**
@@ -114,7 +160,69 @@ async function selectXmlFile(): Promise<vscode.Uri | undefined> {
 	return uris?.[0];
 }
 
+/**
+ * .gitignore 파일에 .legacy-cooker/ 항목이 있는지 확인하고, 없으면 추가합니다.
+ * @param workspacePath - 워크스페이스 루트 경로
+ */
+async function ensureGitignoreEntry(workspacePath: string): Promise<void> {
+	const gitignorePath = path.join(workspacePath, '.gitignore');
+	const entry = '.legacy-cooker/';
+
+	// .git 폴더가 있는지 확인 (git 저장소인지 확인)
+	const gitDir = path.join(workspacePath, '.git');
+	if (!fs.existsSync(gitDir)) {
+		// git 저장소가 아니면 건너뛰기
+		return;
+	}
+
+	try {
+		// .gitignore 파일이 없으면 생성
+		if (!fs.existsSync(gitignorePath)) {
+			fs.writeFileSync(gitignorePath, `${entry}\n`, 'utf-8');
+			console.log(`✅ .gitignore 파일 생성 및 ${entry} 추가됨`);
+			return;
+		}
+
+		// .gitignore 파일 읽기
+		const gitignoreContent = fs.readFileSync(gitignorePath, 'utf-8');
+		const lines = gitignoreContent.split('\n');
+
+		// 이미 항목이 있는지 확인
+		const hasEntry = lines.some(
+			(line) =>
+				line.trim() === entry ||
+				line.trim() === '.legacy-cooker' ||
+				line.trim().endsWith('/.legacy-cooker') ||
+				line.trim().endsWith('/.legacy-cooker/'),
+		);
+
+		if (hasEntry) {
+			// 이미 있으면 건너뛰기
+			return;
+		}
+
+		// 항목 추가
+		let newContent = gitignoreContent;
+		if (!newContent.endsWith('\n') && newContent.length > 0) {
+			newContent += '\n';
+		}
+		newContent += `${entry}\n`;
+
+		fs.writeFileSync(gitignorePath, newContent, 'utf-8');
+		console.log(`✅ .gitignore에 ${entry} 추가됨`);
+	} catch (error) {
+		// .gitignore 파일 수정 실패는 무시 (권한 문제 등)
+		console.warn(`⚠️  .gitignore 파일 수정 실패: ${error}`);
+	}
+}
+
 // This method is called when your extension is deactivated
 export function deactivate() {
-	console.log('👋 [mi-to-ts] Extension이 비활성화되었습니다.');
+	console.log('👋 [legacycooker] Extension이 비활성화되었습니다.');
+}
+
+export function createTreeView() {
+  vscode.window.createTreeView("legacycooker.view", {
+    treeDataProvider: new CookerProvider(),
+  });
 }

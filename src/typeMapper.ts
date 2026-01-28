@@ -18,7 +18,7 @@ export function mapTypeToTS(miplatformType: string): string {
     DATETIME: 'string', // ISO 8601 형식
     TIME: 'string',
     BOOLEAN: 'boolean',
-    BLOB: 'Uint8Array',
+    BLOB: 'string', // base64 인코딩된 문자열
     CLOB: 'string',
     VARIANT: 'any',
   };
@@ -71,12 +71,22 @@ export function sizeToComment(size: string): string {
  * JSDoc 주석을 생성합니다.
  * @param columnId - 컬럼 ID
  * @param type - 데이터 타입
+ * @param size - 컬럼 사이즈
+ * @param possibleValues - 가능한 값 목록 (record에서 추출)
  * @returns JSDoc 주석
  */
-export function generateJSDoc(columnId: string, type: string, size?: string): string {
+export function generateJSDoc(
+  columnId: string,
+  type: string,
+  size?: string,
+  possibleValues?: string[],
+): string {
   let doc = `/** ${columnId}`;
   if (size) {
     doc += ` (${size})`;
+  }
+  if (possibleValues && possibleValues.length > 0) {
+    doc += ` - 가능한 값: ${possibleValues.join(', ')}`;
   }
   doc += ` */`;
   return doc;
