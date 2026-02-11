@@ -4,7 +4,9 @@ import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
 import { parseXML } from './xmlParser';
-import { generateModule, generateIndexFile, GeneratedModule } from './typeGenerator';
+import { generateModule, GeneratedModule } from './typeGenerator';
+import { parseGrids } from './gridParser';
+import { generateGridColumns } from './gridColumnGenerator';
 import { CookerProvider } from './views';
 
 // This method is called when your extension is activated
@@ -92,7 +94,61 @@ export function activate(context: vscode.ExtensionContext) {
 		},
 	);
 
-	// 3. 테스트 명령어
+	// 3. RealGrid 필드/컬럼 정의 생성 (파일 선택 또는 탐색기)
+	const generateGridColumnsCommand = vscode.commands.registerCommand(
+		'legacycooker.generateGridColumns',
+		async (fileUri?: vscode.Uri) => {
+			try {
+				const xmlFile = fileUri ?? (await selectXmlFile());
+				if (!xmlFile) {
+					vscode.window.showWarningMessage('❌ XML 파일을 선택하지 않았습니다.');
+					return;
+				}
+				const xmlContent = fs.readFileSync(xmlFile.fsPath, 'utf-8');
+				const parsed = parseXML(xmlContent);
+				const grids = parseGrids(xmlContent);
+				if (grids.length === 0) {
+					vscode.window.showWarningMessage('⚠️  Grid(BindDataset)를 찾을 수 없습니다.');
+					return;
+				}
+				const result = generateGridColumns({
+					grids,
+					datasets: parsed.datasets,
+					sourceName: path.basename(xmlFile.fsPath, '.xml'),
+				});
+				const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
+				if (!workspaceFolder) {
+					vscode.window.showErrorMessage('❌ 활성 워크스페이스 폴더가 없습니다.');
+					return;
+				}
+				const outputDir = path.join(workspaceFolder.uri.fsPath, '.legacy-cooker', 'grids');
+				if (!fs.existsSync(outputDir)) {
+					fs.mkdirSync(outputDir, { recursive: true });
+				}
+				const baseName = path.basename(xmlFile.fsPath, '.xml');
+				const outputPath = path.join(outputDir, `${baseName}GridColumns.ts`);
+				fs.writeFileSync(outputPath, result.content, 'utf-8');
+				await ensureGitignoreEntry(workspaceFolder.uri.fsPath);
+				vscode.window.showInformationMessage(
+					`✅ RealGrid 필드/컬럼 정의 생성 완료: ${path.basename(outputPath)} (그리드 ${grids.length}개)`,
+				);
+				console.log(`📝 Grid 컬럼 생성됨: ${outputPath}, export: ${result.exportedNames.join(', ')}`);
+			} catch (error) {
+				const errMsg = error instanceof Error ? error.message : '알 수 없는 오류';
+				vscode.window.showErrorMessage(`❌ 오류 발생: ${errMsg}`);
+				console.error('Error:', error);
+			}
+		},
+	);
+
+	const generateGridColumnsFromExplorerCommand = vscode.commands.registerCommand(
+		'legacycooker.generateGridColumnsFromExplorer',
+		(fileUri: vscode.Uri) => {
+			vscode.commands.executeCommand('legacycooker.generateGridColumns', fileUri);
+		},
+	);
+
+	// 4. 테스트 명령어
 	const testCommand = vscode.commands.registerCommand('legacycooker.runTest', async () => {
 		try {
 			// 테스트는 나중에 구현
@@ -102,7 +158,13 @@ export function activate(context: vscode.ExtensionContext) {
 		}
 	});
 
-	context.subscriptions.push(generateTypesCommand, generateTypesFromExplorerCommand, testCommand);
+	context.subscriptions.push(
+		generateTypesCommand,
+		generateTypesFromExplorerCommand,
+		generateGridColumnsCommand,
+		generateGridColumnsFromExplorerCommand,
+		testCommand,
+	);
 
 	// 초기 메시지
 	vscode.window.showInformationMessage(

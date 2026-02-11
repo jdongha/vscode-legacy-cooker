@@ -28,6 +28,33 @@ export function mapTypeToTS(miplatformType: string): string {
 }
 
 /**
+ * Miplatform/TypeScript 타입을 RealGrid ValueType 문자열로 변환합니다.
+ * @param miplatformType - Miplatform 타입 (STRING, DECIMAL 등) 또는 TS 타입 (string, number 등)
+ * @returns RealGrid ValueType (TEXT, NUMBER, DATETIME 등)
+ */
+export function mapTypeToRealGridValueType(miplatformType: string): string {
+  const upper = miplatformType.toUpperCase().trim();
+  const typeMap: Record<string, string> = {
+    STRING: 'TEXT',
+    DECIMAL: 'NUMBER',
+    INT: 'NUMBER',
+    INTEGER: 'NUMBER',
+    FLOAT: 'NUMBER',
+    DOUBLE: 'NUMBER',
+    NUMBER: 'NUMBER',
+    DATE: 'DATE',
+    DATETIME: 'DATETIME',
+    TIME: 'TIME',
+    BOOLEAN: 'BOOLEAN',
+    BLOB: 'TEXT',
+    CLOB: 'TEXT',
+    VARIANT: 'TEXT',
+    ANY: 'TEXT',
+  };
+  return typeMap[upper] ?? 'TEXT';
+}
+
+/**
  * 컬럼 ID를 TypeScript의 camelCase 또는 다른 네이밍 컨벤션으로 변환합니다.
  * @param columnId - Miplatform 컬럼 ID
  * @returns 변환된 프로퍼티명

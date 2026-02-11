@@ -1,26 +1,30 @@
-# Legacy Cooker README
+# Legacy Cooker
 
-**Miplatform을 TypeScript/React 모던 웹 프로젝트로 전환하는 자동 변환 도구**
+마이플랫폼(Miplatform) XML을 TypeScript/React 기반 모던 웹으로 전환하기 위한 VS Code 확장입니다. XML의 Dataset·Grid 정의를 해석해 TypeScript 타입과 RealGrid 필드/컬럼 정의를 생성합니다.
+
+---
 
 ## 개요
 
-이 VSCode extension은 Miplatform의 XML 기반의 코드를 해석하고 변환합니다.
+- **대상**: Miplatform XML 기반 업무 화면
+- **역할**: Dataset → TypeScript 타입, Grid → RealGrid 필드/컬럼 정의 자동 생성
+- **목표(로드맵)**  
+  - ✅ Dataset → TypeScript 타입  
+  - ✅ Grid → RealGrid 필드/컬럼  
+  - 🚧 Miplatform Script → TypeScript 마이그레이션  
+  - 🚧 TypeScript → React 컴포넌트 생성  
+  - 🚧 API 스키마·Form 레이아웃 변환  
 
-### 목표
-1. ✅ Miplatform Dataset을 TypeScript 타입으로 변환
-2. 🚧 Miplatform Grid를 Realgrid로 변환
-3. 🚧 Miplatform JavaScript를 TypeScript로 마이그레이션
-4. 🚧 TypeScript → React 컴포넌트 자동 생성
-5. 🚧 API 스키마 자동 생성
-6. 🚧 Form 레이아웃 → React 컴포넌트
+---
 
 ## 기능
 
-### 1. Dataset → TypeScript 타입 생성 (✅ 구현 완료)
+### 1. Dataset → TypeScript 타입 (✅ 구현 완료)
 
-Miplatform XML 파일의 Dataset 정의를 TypeScript 인터페이스로 자동 생성합니다.
+XML의 `<Dataset>`·`<colinfo>`를 파싱해 TypeScript 인터페이스로 생성합니다.
 
-**예시:**
+**입력 예:**
+
 ```xml
 <Dataset DataSetType="Dataset" Id="ds_SupAsAddrList" UseClientLayout="1">
   <Contents>
@@ -31,7 +35,7 @@ Miplatform XML 파일의 Dataset 정의를 TypeScript 인터페이스로 자동 
 </Dataset>
 ```
 
-↓ 자동 변환 ↓
+**출력 예:**
 
 ```typescript
 interface SupAsAddrList {
@@ -44,32 +48,42 @@ interface SupAsAddrList {
 }
 ```
 
+### 2. Grid → RealGrid 필드/컬럼 (✅ 구현 완료)
+
+XML의 `<Grid BindDataset="...">` 블록과 BindDataset의 `colinfo`를 사용해 RealGrid용 필드·컬럼 정의 TypeScript 파일을 생성합니다.
+
+| 소스 | 역할 |
+|------|------|
+| Grid + BindDataset (XML) | 컬럼 목록·순서, 헤더, 너비, 표시 방식(checkbox/text/number), colid, Mask, align |
+| BindDataset colinfo | 필드명, 기본 타입 → RealGrid `fields` 후보 |
+| (선택) 생성된 타입 파일 | 필드별 정확한 타입 → RealGrid `ValueType` 매핑 보강 |
+
+- **구조**: Grid의 `format`/`head`/`body`·colid 기준으로 추출  
+- **출력**: `*Fields`(DataProvider.setFields용), `*Columns`(GridView.setColumns용) — 형식은 `sample/sampleGridColumns.ts` 참고  
+
+---
+
 ## 사용 방법
 
-### 1. XML 파일에서 TypeScript 타입 생성
+### TypeScript 타입 생성
 
-**방법 1: 파일 탐색기 우클릭**
-1. VSCode 파일 탐색기에서 `.xml` 파일 우클릭
-2. "TypeScript 타입 생성 (Legacy Cooker)" 선택
-3. 자동으로 `.legacy-cooker/types/` 폴더에 타입 파일 생성
+1. **파일 탐색기**: `.xml` 파일 우클릭 → **Legacy Cooker** → **TypeScript 타입 생성**
+2. **명령 팔레트**: `Ctrl+Shift+P` / `Cmd+Shift+P` → "Legacy Cooker: XML에서 TypeScript 타입 생성" → XML 파일 선택
 
-**방법 2: Command Palette**
-1. `Ctrl+Shift+P` (또는 `Cmd+Shift+P` on Mac)
-2. "Legacy Cooker: XML에서 TypeScript 타입 생성" 입력
-3. XML 파일 선택
+→ 결과: `.legacy-cooker/types/<파일명>.ts`
 
-### 2. 생성된 타입 사용
+### RealGrid 필드/컬럼 정의 생성
 
-생성된 파일은 `.legacy-cooker/types/` 폴더에 저장됩니다:
+1. **파일 탐색기**: `.xml` 파일 우클릭 → **Legacy Cooker** → **RealGrid 필드/컬럼 정의 생성**
+2. **명령 팔레트**: "Legacy Cooker: RealGrid 필드/컬럼 정의 생성" → XML 파일 선택
+
+→ 결과: `.legacy-cooker/grids/<파일명>GridColumns.ts`
+
+### 생성된 타입 사용 예
 
 ```typescript
-// .legacy-cooker/types/PRD_List.ts
-export type { ProductList, Product, Brand, ... };
-```
-
-프로젝트에서 import:
-```typescript
-import { ProductList } from '../.legacy-cooker/types';
+// .legacy-cooker/types/PRD_List.ts 등에서 export된 타입 사용
+import { ProductList } from 'src/types'; // 프로젝트 구조에 맞게 경로 조정
 
 const data: ProductList = {
   name: '주방세제',
@@ -78,37 +92,31 @@ const data: ProductList = {
 };
 ```
 
-```
+---
 
-## 타입 매핑
+## 참고
 
-Miplatform 데이터 타입 → TypeScript 타입:
+### Miplatform → TypeScript 타입 매핑
 
 | Miplatform | TypeScript |
-|------------|-----------|
-| STRING     | string    |
-| DECIMAL    | number    |
-| INT        | number    |
-| FLOAT      | number    |
-| DOUBLE     | number    |
-| BOOLEAN    | boolean   |
-| DATE       | string    |
-| DATETIME   | string    |
-| TIME       | string    |
+|------------|------------|
+| STRING     | string     |
+| DECIMAL, INT, FLOAT, DOUBLE | number |
+| BOOLEAN    | boolean    |
+| DATE, DATETIME, TIME | string |
 | BLOB       | string (base64) |
-| CLOB       | string    |
-| VARIANT    | any       |
+| CLOB       | string     |
+| VARIANT    | any        |
 
-## Requirements
+### 요구 사항
 
 - VS Code 1.60.0 이상
 
-## Extension Settings
+### 확장 설정
 
-현재 설정 가능한 옵션:
-- (추가 예정)
+- 현재 설정 옵션 없음 (추가 예정)
 
-## Known Issues
+### 알려진 제한
 
-- 생성된 인터페이스의 모든 속성은 optional(`?`)로 설정됩니다.
-- XML의 `size` 속성은 주석으로만 표기됩니다.
+- 생성된 인터페이스 속성은 모두 optional(`?`)로 생성됩니다.
+- XML의 `size`는 주석으로만 표기됩니다.
